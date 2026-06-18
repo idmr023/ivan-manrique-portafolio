@@ -4,6 +4,7 @@ import { ShoppingCartContext } from '../../contexts/CarritoContext';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { auth, db } from '../../firebaseConfig';
+import { BotonSbt, BotonSbt2 } from '../../componentes/UI/Botones';
 
 export function SignIn() {
   const [view, setView] = useState('log-in');
@@ -21,7 +22,7 @@ export function SignIn() {
     } catch (error) {
       console.error('Error parsing stored data:', error);
     }
-  }, [context]);
+  }, []);
 
   const handleLogin = (event) => {
     event.preventDefault();
@@ -171,24 +172,3 @@ function PasswordGenerator() {
   );
 }
 
-// BOTONES
-export const BotonSbt = ({ children, onClick, disabled, type }) => (
-  <button
-    onClick={onClick}
-    disabled={disabled}
-    type={type}
-    className="bg-blue-700 hover:bg-blue-800 text-white w-full rounded-lg py-3 px-4 mt-6 transition"
-  >
-    {children}
-  </button>
-);
-
-export const BotonSbt2 = ({ children, onClick, disabled }) => (
-  <button
-    onClick={onClick}
-    disabled={disabled}
-    className="border border-blue-700 text-blue-700 hover:bg-blue-100 disabled:text-blue-300 disabled:border-blue-300 w-full rounded-lg py-3 px-4 mt-6 transition"
-  >
-    {children}
-  </button>
-);

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '../firebase-config';
+import { db } from '../../firebaseConfig';
 
 function EmailSender() {
   const [isSending, setIsSending] = useState(false);

@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext } from 'react';
+import { useState, useEffect, createContext, useMemo } from 'react';
 import { onAuthStateChanged } from "firebase/auth";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import { auth, db } from '../../firebaseConfig';
@@ -117,34 +117,53 @@ export function ShoppingCartProvider({ children }) {
         }
     }, [servicios, searchByTitle, searchByCategory]);
 
+    const contextValue = useMemo(() => ({
+        count,
+        setCount,
+        openProductDetail,
+        closeProductDetail,
+        isProductDetailOpen,
+        productToShow,
+        setProductToShow,
+        cartProducts,
+        setCartProducts,
+        isCheckoutSideMenuOpen,
+        openCheckoutSideMenu,
+        closeCheckoutSideMenu,
+        order,
+        setOrder,
+        servicios,
+        setServicios,
+        searchByTitle,
+        setSearchByTitle,
+        searchByCategory,
+        setSearchByCategory,
+        filteredItems,
+        account,
+        setAccount,
+        signOut,
+        setSignOut
+    }), [
+        count,
+        openProductDetail,
+        closeProductDetail,
+        isProductDetailOpen,
+        productToShow,
+        cartProducts,
+        isCheckoutSideMenuOpen,
+        openCheckoutSideMenu,
+        closeCheckoutSideMenu,
+        order,
+        servicios,
+        searchByTitle,
+        searchByCategory,
+        filteredItems,
+        account,
+        signOut
+    ]);
+
     return (
-        <ShoppingCartContext.Provider value={{
-            count,
-            setCount,
-            openProductDetail,
-            closeProductDetail,
-            isProductDetailOpen,
-            productToShow,
-            setProductToShow,
-            cartProducts,
-            setCartProducts,
-            isCheckoutSideMenuOpen,
-            openCheckoutSideMenu,
-            closeCheckoutSideMenu,
-            order,
-            setOrder,
-            servicios,
-            setServicios,
-            searchByTitle,
-            setSearchByTitle,
-            searchByCategory,
-            setSearchByCategory,
-            filteredItems,
-            account,
-            setAccount,
-            signOut,
-            setSignOut
-        }}>
+        <ShoppingCartContext.Provider value={contextValue}>
             {children}
         </ShoppingCartContext.Provider>
     );

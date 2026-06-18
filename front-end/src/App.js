@@ -3,11 +3,11 @@ import React, { useContext } from 'react';
 import { GlobalStyle } from './GlobalStyle';
 import { BrowserRouter, useRoutes } from 'react-router-dom';
 import { GoUpProvider } from './contexts/GoUp/GoUpContext';
-import { ShoppingCartProvider } from './contexts/CarritoContext';
+import { ShoppingCartProvider, ShoppingCartContext } from './contexts/CarritoContext';
 import { TodoProvider } from './contexts/TodoContext';
 
 import { ProtectedRoute } from './componentes/Menu/ProtectedRoute';
-import { Menu, MenuPrincipal } from './componentes/Menu/MenuPrincipal';
+import { MenuPrincipal } from './componentes/Menu/MenuPrincipal';
 import { Footer } from './componentes/Footer';
 import { Contacto } from "./pages/contacto";
 import { PagAyuda } from "./pages/ayuda";
@@ -20,7 +20,6 @@ import { Account } from 'pages/cuenta/Account';
 
 import "./App.css"
 import ListaDeCasos from 'pages/cuenta/ListaCasos/ListaDeCasos';
-import { ShoppingCartContext } from 'contexts/CarritoContext/index';
 import { CasoDetallePage } from 'pages/cuenta/ListaCasos/CasosDetalles';
 
 

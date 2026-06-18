@@ -23,6 +23,18 @@ module.exports = {
         // Colores de estado
         'theme-success': 'var(--color-success)',             // Para mensajes de éxito
         'theme-error': 'var(--color-error)',                 // Para mensajes de error
+
+        // --- COLORES DE MARCA (Landing Page) ---
+        'brand-navy': '#0A192F',
+        'brand-navy-light': '#112240',
+        'brand-gold': '#C5A059',
+        'brand-gold-hover': '#A8863E',
+        'brand-cream': '#FAFAFA',
+        'brand-charcoal': '#121212',
+      },
+      fontFamily: {
+        'serif': ['"Playfair Display"', 'Georgia', 'serif'],
+        'sans': ['Inter', 'Roboto', 'Helvetica Neue', 'sans-serif'],
       },
     },
   },
