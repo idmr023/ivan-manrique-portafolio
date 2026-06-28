@@ -5,24 +5,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // --- COLORES SEMÁNTICOS PARA EL TEMA ---
-
         // Fondos
-        'theme-background': 'var(--color-background)', // Para el fondo principal de la página
-        'theme-surface': 'var(--color-surface)',       // Para el fondo de tarjetas, formularios, etc.
+        'theme-background': 'var(--color-background)',
+        'theme-surface': 'var(--color-surface)',
 
         // Texto
-        'theme-text-primary': 'var(--color-text-primary)',   // Para títulos y texto importante
-        'theme-text-secondary': 'var(--color-text-secondary)', // Para labels y texto menos importante
+        'theme-text-primary': 'var(--color-text-primary)',
+        'theme-text-secondary': 'var(--color-text-secondary)',
 
         // Acciones y bordes
-        'theme-primary': 'var(--color-primary)',             // Color principal para botones y acentos
-        'theme-primary-hover': 'var(--color-primary-hover)', // Hover para el botón principal
-        'theme-border': 'var(--color-border)',               // Para los bordes de inputs y tarjetas
+        'theme-primary': 'var(--color-primary)',
+        'theme-primary-hover': 'var(--color-primary-hover)',
+        'theme-border': 'var(--color-border)',
+        'theme-muted': 'var(--color-muted)',
 
         // Colores de estado
-        'theme-success': 'var(--color-success)',             // Para mensajes de éxito
-        'theme-error': 'var(--color-error)',                 // Para mensajes de error
+        'theme-success': 'var(--color-success)',
+        'theme-error': 'var(--color-error)',
 
         // --- COLORES DE MARCA (Landing Page) ---
         'brand-navy': '#0A192F',
@@ -33,10 +32,10 @@ module.exports = {
         'brand-charcoal': '#121212',
       },
       fontFamily: {
-        'serif': ['"Playfair Display"', 'Georgia', 'serif'],
-        'sans': ['Inter', 'Roboto', 'Helvetica Neue', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'Roboto', 'Helvetica Neue', 'sans-serif'],
       },
     },
   },
   plugins: [],
-}
+};

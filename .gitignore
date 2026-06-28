@@ -1,1 +1,4 @@
 node_modules/
+package.json
+back-end/config/serviceAccountKey.json
+back-end/.env
