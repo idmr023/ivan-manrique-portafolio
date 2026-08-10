@@ -74,41 +74,41 @@ export function CatalogClient({
   const busy = authLoading || wishlistLoading
 
   return (
-    <main className="min-h-screen bg-[#0d0d0d] text-white pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#F9F8F6] text-black pt-24 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
-        <div className="border-b border-rose-900/40 pb-6">
-          <span className="text-xs uppercase tracking-[0.3em] text-rose-400 font-semibold">
+        <div className="border-b border-black/10 pb-6">
+          <span className="text-xs uppercase tracking-[0.3em] text-black/60 font-semibold">
             Colección exclusiva
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold mt-2">
+          <h1 className="font-serif text-4xl sm:text-5xl font-bold mt-2 text-black">
             Nuestra Tienda
           </h1>
-          <p className="text-sm text-rose-200/70 mt-2">
+          <p className="text-sm text-black/60 mt-2">
             Joyas y accesorios seleccionados para ti, con envíos a todo el Perú.
           </p>
         </div>
 
-        <div className="bg-[#121212] border border-rose-900/40 rounded-3xl p-5 space-y-5 shadow-2xl">
+        <div className="bg-white border border-black/10 rounded-3xl p-5 space-y-5 shadow-sm">
           <div className="flex flex-col lg:flex-row gap-4">
-            <div className="flex-1 flex items-center gap-2 bg-black/40 border border-rose-900/50 rounded-xl px-4 py-2.5 focus-within:border-rose-500 transition">
-              <Search className="w-4 h-4 text-rose-300 shrink-0" />
+            <div className="flex-1 flex items-center gap-2 bg-[#F4F2EE] border border-black/15 rounded-xl px-4 py-2.5 focus-within:border-black transition">
+              <Search className="w-4 h-4 text-black/50 stroke-[1.5] shrink-0" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar por nombre, descripción..."
                 aria-label="Buscar productos"
-                className="w-full bg-transparent text-sm text-white placeholder:text-rose-300/40 focus:outline-none"
+                className="w-full bg-transparent text-sm text-black placeholder:text-black/40 focus:outline-none"
               />
             </div>
 
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-rose-300 shrink-0" />
+              <SlidersHorizontal className="w-4 h-4 text-black/50 stroke-[1.5] shrink-0" />
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortOption)}
                 aria-label="Ordenar por precio"
-                className="flex-1 lg:w-auto px-3 py-2.5 rounded-xl bg-black/40 border border-rose-900/50 focus:outline-none focus:border-rose-500 text-white text-sm"
+                className="flex-1 lg:w-auto px-3 py-2.5 rounded-xl bg-white text-black border border-black/15 focus:outline-none focus:border-black text-sm"
               >
                 <option value="recent">Más recientes</option>
                 <option value="price_asc">Menor precio</option>
@@ -120,11 +120,11 @@ export function CatalogClient({
               onClick={toggleWishlistView}
               className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-medium transition ${
                 wishlistOnly && user
-                  ? 'bg-rose-600 border-rose-500 text-white'
-                  : 'bg-black/40 border-rose-900/50 text-rose-300 hover:border-rose-700'
+                  ? 'bg-black border-black text-white'
+                  : 'bg-white border-black/15 text-black/60 hover:border-black/40 hover:text-black'
               }`}
             >
-              <Heart className={`w-4 h-4 ${wishlistOnly && user ? 'fill-current' : ''}`} />
+              <Heart className={`w-4 h-4 stroke-[1.5] ${wishlistOnly && user ? 'fill-current' : ''}`} />
               {user ? `Favoritos (${ids.size})` : 'Mis favoritos'}
             </button>
           </div>
@@ -134,8 +134,8 @@ export function CatalogClient({
               onClick={() => setCategory('all')}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
                 category === 'all'
-                  ? 'bg-rose-600 text-white'
-                  : 'bg-black/40 text-rose-300 hover:bg-white/10 border border-rose-900/40'
+                  ? 'bg-black text-white border border-black'
+                  : 'bg-white text-black/60 hover:border-black/40 hover:text-black border border-black/15'
               }`}
             >
               Todas
@@ -146,15 +146,15 @@ export function CatalogClient({
                 onClick={() => setCategory(item.name)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
                   category === item.name
-                    ? 'bg-rose-600 text-white'
-                    : 'bg-black/40 text-rose-300 hover:bg-white/10 border border-rose-900/40'
-                }`}
+                    ? 'bg-black text-white border border-black'
+                    : 'bg-white text-black/60 hover:border-black/40 hover:text-black border border-black/15'
+                  }`}
               >
                 {item.name}
               </button>
             ))}
 
-            <label className="ml-auto flex items-center gap-2 text-xs text-rose-300/80">
+            <label className="ml-auto flex items-center gap-2 text-xs text-black/60">
               <span className="hidden sm:inline">Máx.</span>
               <input
                 type="range"
@@ -164,9 +164,9 @@ export function CatalogClient({
                 value={effectiveMax}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 aria-label="Filtrar por precio máximo"
-                className="accent-rose-500 w-32"
+                className="accent-black w-32"
               />
-              <span className="font-semibold text-white w-20 text-right">
+              <span className="font-semibold text-black w-20 text-right">
                 {formatPrice(effectiveMax)}
               </span>
             </label>
@@ -174,14 +174,14 @@ export function CatalogClient({
         </div>
 
         {busy ? (
-          <div className="flex items-center justify-center py-24 text-rose-300">
-            <Loader2 className="w-8 h-8 animate-spin" />
+          <div className="flex items-center justify-center py-24 text-black/50">
+            <Loader2 className="w-8 h-8 animate-spin stroke-[1.5]" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="bg-[#121212] border border-rose-900/40 p-16 rounded-3xl text-center space-y-3 shadow-2xl">
-            <Search className="w-12 h-12 mx-auto text-rose-500/40 stroke-1" />
-            <h2 className="font-serif text-2xl font-bold">Sin resultados</h2>
-            <p className="text-sm text-rose-200/70">
+          <div className="bg-white border border-black/10 p-16 rounded-3xl text-center space-y-3 shadow-sm">
+            <Search className="w-12 h-12 mx-auto text-black/30 stroke-[1.5]" />
+            <h2 className="font-serif text-2xl font-bold text-black">Sin resultados</h2>
+            <p className="text-sm text-black/60">
               {wishlistOnly && user
                 ? 'Aún no tienes favoritos guardados. Toca el corazón de un producto para guardarlo.'
                 : 'Prueba con otros filtros o términos de búsqueda.'}

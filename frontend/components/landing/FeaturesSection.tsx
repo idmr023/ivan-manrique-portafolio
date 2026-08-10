@@ -38,7 +38,7 @@ const item: Variants = {
 
 export function FeaturesSection() {
   return (
-    <section className="bg-[#0d0d0d] py-24 sm:py-32 px-6 sm:px-12">
+    <section className="bg-[#F9F8F6] py-24 sm:py-32 px-6 sm:px-12 border-b border-black/10">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -47,11 +47,11 @@ export function FeaturesSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="text-xs uppercase tracking-[0.3em] text-rose-400 font-semibold">
-            Por qué elegirnos
+          <span className="text-[10px] uppercase tracking-[0.3em] text-black/60 font-semibold">
+            Nuestros Pilares
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white mt-3">
-            Una experiencia <span className="text-rose-400 italic">pensada para ti</span>
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-black mt-2">
+            Una experiencia <span className="italic font-serif">exclusiva</span>
           </h2>
         </motion.div>
 
@@ -68,15 +68,15 @@ export function FeaturesSection() {
               <motion.div
                 key={feature.title}
                 variants={item}
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -4 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                className="group bg-[#121212] border border-rose-900/40 rounded-3xl p-8 hover:border-rose-500/50 hover:shadow-[0_0_30px_rgba(225,29,72,0.15)] transition"
+                className="group bg-[#F4F2EE] border border-black/10 p-8 hover:border-black/30 transition"
               >
-                <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mb-5 group-hover:scale-110 transition">
-                  <Icon className="w-6 h-6 text-rose-400" />
+                <div className="w-12 h-12 bg-black text-white flex items-center justify-center mb-6">
+                  <Icon className="w-5 h-5 stroke-[1.5]" />
                 </div>
-                <h3 className="font-serif font-bold text-white text-lg">{feature.title}</h3>
-                <p className="text-sm text-rose-200/70 leading-relaxed mt-2">{feature.description}</p>
+                <h3 className="font-serif font-normal text-black text-lg">{feature.title}</h3>
+                <p className="text-sm text-black/70 leading-relaxed mt-2 font-light">{feature.description}</p>
               </motion.div>
             )
           })}

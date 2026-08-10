@@ -44,19 +44,19 @@ export function CartDrawer() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-              className="w-screen max-w-md bg-[#121212] text-white shadow-2xl flex flex-col border-l border-rose-500/20"
+              className="w-screen max-w-md bg-white text-black shadow-2xl flex flex-col border-l border-black/10"
             >
-              <div className="flex items-center justify-between p-6 border-b border-rose-900/50 bg-black/40">
+              <div className="flex items-center justify-between p-6 border-b border-black/10 bg-[#F9F8F6]">
                 <div className="flex items-center gap-2">
-                  <ShoppingBag className="w-5 h-5 text-rose-400" />
-                  <h2 className="font-serif text-xl font-bold text-white">Tu Carrito</h2>
+                  <ShoppingBag className="w-5 h-5 text-black stroke-[1.5]" />
+                  <h2 className="font-serif text-xl font-bold text-black">Tu Carrito</h2>
                 </div>
                 <button
                   onClick={() => setIsCartOpen(false)}
                   aria-label="Cerrar carrito"
-                  className="p-2 rounded-full hover:bg-white/10 text-rose-300 transition"
+                  className="p-2 rounded-full hover:bg-black/5 text-black/60 transition"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5 stroke-[1.5]" />
                 </button>
               </div>
 

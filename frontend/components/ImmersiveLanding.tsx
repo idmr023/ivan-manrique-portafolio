@@ -89,7 +89,7 @@ export default function ImmersiveLanding({ products }: { products: Product[] }) 
       <section
         id="showroom"
         ref={heroRef}
-        className="relative w-full h-screen overflow-hidden bg-rose-950 text-white selection:bg-rose-500 selection:text-white"
+        className="relative w-full h-screen overflow-hidden bg-[#F9F8F6] text-[#121212] selection:bg-black selection:text-white"
       >
         <HeroPortal ref={portalRef} />
         <Showroom

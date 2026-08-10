@@ -20,7 +20,7 @@ export function CartDrawerItems({ cart }: { cart: CartItem[] }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, x: 40, height: 0, marginBottom: 0 }}
           transition={{ duration: 0.22 }}
-          className="flex gap-4 p-4 rounded-xl bg-black/40 border border-rose-900/40 items-center"
+          className="flex gap-4 p-4 rounded-xl bg-[#F4F2EE] border border-black/10 items-center"
         >
           <img
             src={item.images}
@@ -28,20 +28,20 @@ export function CartDrawerItems({ cart }: { cart: CartItem[] }) {
             className="w-20 h-20 object-cover rounded-lg"
           />
           <div className="flex-1 min-w-0">
-            <h3 className="font-serif font-semibold text-white line-clamp-1">
+            <h3 className="font-serif font-semibold text-black line-clamp-1">
               {item.name}
             </h3>
-            <p className="text-rose-400 font-bold text-sm mt-1">
+            <p className="text-black font-bold text-sm mt-1">
               {formatPrice(item.price)}
             </p>
-            <p className="text-xs text-rose-300/70 mt-1">Cantidad: {item.quantity}</p>
+            <p className="text-xs text-black/60 mt-1">Cantidad: {item.quantity}</p>
           </div>
           <button
             onClick={() => removeFromCart(item.id)}
             aria-label={`Eliminar ${item.name}`}
-            className="p-2 text-rose-400 hover:text-red-400 transition"
+            className="p-2 text-black/40 hover:text-red-600 transition"
           >
-            <Trash2 className="w-5 h-5" />
+            <Trash2 className="w-5 h-5 stroke-[1.5]" />
           </button>
         </motion.div>
       ))}

@@ -32,7 +32,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="font-sans antialiased bg-[#0d0d0d] text-white selection:bg-rose-500 selection:text-white">
+      <body className="font-sans antialiased bg-[#F9F8F6] text-[#121212] selection:bg-black selection:text-white">
         <AuthProvider>
           <WishlistProvider>
             <CartProvider>

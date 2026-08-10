@@ -86,9 +86,9 @@ interface DashboardMetrics {
 type Tab = 'resumen' | 'products' | 'categories' | 'orders'
 
 const inputClasses =
-  'w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-rose-900/50 focus:outline-none focus:border-rose-500 text-white text-sm placeholder:text-rose-300/30'
+  'w-full px-3.5 py-2.5 rounded-xl bg-[#F4F2EE] border border-black/15 focus:outline-none focus:border-black text-black text-sm placeholder:text-black/40'
 const labelClasses =
-  'block text-xs font-semibold uppercase tracking-wider text-rose-300 mb-1'
+  'block text-xs font-semibold uppercase tracking-wider text-black/60 mb-1'
 
 const emptyForm = {
   name: '',
@@ -281,24 +281,24 @@ export default function AdminPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#0d0d0d] text-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-rose-300" />
+      <div className="min-h-screen bg-[#F9F8F6] text-white flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-black/60" />
       </div>
     )
   }
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#0d0d0d] text-white flex items-center justify-center p-6">
-        <div className="max-w-md text-center bg-[#121212] border border-rose-900/40 p-10 rounded-3xl shadow-2xl">
-          <ShieldAlert className="w-12 h-12 mx-auto mb-4 text-rose-500 stroke-1" />
+      <div className="min-h-screen bg-[#F9F8F6] text-white flex items-center justify-center p-6">
+        <div className="max-w-md text-center bg-white border border-black/10 p-10 rounded-3xl shadow-sm">
+          <ShieldAlert className="w-12 h-12 mx-auto mb-4 text-black stroke-1" />
           <h1 className="font-serif text-2xl font-bold text-white mb-2">Acceso restringido</h1>
-          <p className="text-sm text-rose-200/70 mb-6">
+          <p className="text-sm text-black/50 mb-6">
             Solo la administradora Sharol puede acceder a este panel.
           </p>
           <Link
             href="/"
-            className="inline-flex px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-medium transition text-sm"
+            className="inline-flex px-6 py-3 rounded-xl bg-black hover:bg-black/80 text-white font-medium transition text-sm"
           >
             Volver a la tienda
           </Link>
@@ -308,24 +308,24 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d] text-white">
+    <div className="min-h-screen bg-[#F9F8F6] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-28">
         <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-rose-400 hover:text-white font-medium mb-2 transition text-sm"
+              className="inline-flex items-center gap-2 text-black text-black/60 hover:text-black font-medium mb-2 transition text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Volver a la tienda</span>
             </Link>
             <h1 className="font-serif text-3xl font-bold text-white">Panel de Administración</h1>
-            <p className="text-sm text-rose-300/70">
+            <p className="text-sm text-black/60/70">
               Gestiona tus ventas, productos, categorías, stock y pedidos.
             </p>
           </div>
 
-          <div className="flex bg-black/40 border border-rose-900/50 p-1 rounded-xl overflow-x-auto">
+          <div className="flex bg-[#F4F2EE] border border-black/10 p-1 rounded-xl overflow-x-auto">
             <TabButton active={activeTab === 'resumen'} onClick={() => setActiveTab('resumen')}>
               <TrendingUp className="w-4 h-4" /> Resumen
             </TabButton>
@@ -342,7 +342,7 @@ export default function AdminPage() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-32 text-rose-300">
+          <div className="flex items-center justify-center py-32 text-black/60">
             <Loader2 className="w-8 h-8 animate-spin" />
           </div>
         ) : (
@@ -351,12 +351,12 @@ export default function AdminPage() {
 
             {activeTab === 'products' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <div className="lg:col-span-5 bg-[#121212] border border-rose-900/40 p-6 rounded-3xl shadow-2xl self-start">
+                <div className="lg:col-span-5 bg-white border border-black/10 p-6 rounded-3xl shadow-sm self-start">
                   <h2 className="font-serif text-xl font-bold text-white mb-4 flex items-center gap-2">
                     {editingId ? (
-                      <Pencil className="w-5 h-5 text-rose-500" />
+                      <Pencil className="w-5 h-5 text-black" />
                     ) : (
-                      <Plus className="w-5 h-5 text-rose-500" />
+                      <Plus className="w-5 h-5 text-black" />
                     )}
                     <span>{editingId ? 'Editar Producto' : 'Agregar Nuevo Producto'}</span>
                   </h2>
@@ -422,7 +422,7 @@ export default function AdminPage() {
 
                     <div>
                       <label className={labelClasses}>
-                        URLs de Imagen <span className="text-rose-300/50">(separadas por coma)</span>
+                        URLs de Imagen <span className="text-black/60/50">(separadas por coma)</span>
                       </label>
                       <textarea
                         required
@@ -434,7 +434,7 @@ export default function AdminPage() {
                         className={`${inputClasses} resize-none`}
                         placeholder="https://.../foto1.jpg, https://.../foto2.jpg"
                       />
-                      <p className="text-[10px] text-rose-300/50 mt-1 flex items-center gap-1">
+                      <p className="text-[10px] text-black/60/50 mt-1 flex items-center gap-1">
                         <Image className="w-3 h-3" />
                         La primera foto es la principal. Se muestran como galería.
                       </p>
@@ -448,7 +448,7 @@ export default function AdminPage() {
                         onChange={(e) =>
                           setProductForm({ ...productForm, categoryId: e.target.value })
                         }
-                        className={`${inputClasses} bg-[#1a1a1a]`}
+                        className={`${inputClasses} bg-black/5`}
                       >
                         <option value="">Selecciona una categoría</option>
                         {categories.map((category) => (
@@ -463,7 +463,7 @@ export default function AdminPage() {
                       <button
                         type="submit"
                         disabled={busy}
-                        className="flex-1 py-3 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-medium rounded-xl shadow-md transition text-sm flex items-center justify-center gap-2"
+                        className="flex-1 py-3 bg-black hover:bg-black/80 disabled:opacity-50 text-white font-medium rounded-xl shadow-sm transition text-sm flex items-center justify-center gap-2"
                       >
                         {busy && <Loader2 className="w-4 h-4 animate-spin" />}
                         {editingId ? 'Guardar Cambios' : 'Guardar Producto'}
@@ -475,7 +475,7 @@ export default function AdminPage() {
                             setEditingId(null)
                             setProductForm(emptyForm)
                           }}
-                          className="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-rose-200 transition text-sm"
+                          className="px-4 py-3 rounded-xl bg-black/5 hover:bg-white/20 text-white transition text-sm"
                         >
                           Cancelar
                         </button>
@@ -491,35 +491,35 @@ export default function AdminPage() {
                   {products.map((product) => (
                     <div
                       key={product.id}
-                      className="bg-[#121212] border border-rose-900/40 p-4 rounded-2xl shadow-xl flex items-center gap-4"
+                      className="bg-white border border-black/10 p-4 rounded-2xl shadow-sm flex items-center gap-4"
                     >
                       <img
                         src={product.images.split(',')[0].trim()}
                         alt={product.name}
-                        className="w-16 h-16 object-cover rounded-xl border border-rose-900/40"
+                        className="w-16 h-16 object-cover rounded-xl border border-black/10"
                       />
                       <div className="flex-1 min-w-0">
                         <h3 className="font-serif font-bold text-white truncate">{product.name}</h3>
-                        <p className="text-xs text-rose-300/70">
+                        <p className="text-xs text-black/60/70">
                           {formatPrice(product.price)} &bull; Stock:{' '}
                           <span
                             className={
                               product.stock <= 3
                                 ? 'text-amber-400 font-semibold'
-                                : 'text-rose-300/70'
+                                : 'text-black/60/70'
                             }
                           >
                             {product.stock}
                           </span>
                         </p>
-                        <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300">
+                        <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full bg-black/15 border border-black/30 text-black/60">
                           {product.category.name}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => startEdit(product)}
-                          className="p-2 text-rose-300 hover:text-white hover:bg-white/10 rounded-lg transition"
+                          className="p-2 text-black/60 text-black/60 hover:text-black hover:bg-black/5 rounded-lg transition"
                           title="Editar producto"
                           aria-label={`Editar ${product.name}`}
                         >
@@ -527,7 +527,7 @@ export default function AdminPage() {
                         </button>
                         <button
                           onClick={() => handleDeleteProduct(product.id)}
-                          className="p-2 text-rose-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition"
+                          className="p-2 text-black hover:text-red-400 hover:bg-red-500/10 rounded-lg transition"
                           title="Eliminar producto"
                           aria-label={`Eliminar ${product.name}`}
                         >
@@ -542,9 +542,9 @@ export default function AdminPage() {
 
             {activeTab === 'categories' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <div className="lg:col-span-4 bg-[#121212] border border-rose-900/40 p-6 rounded-3xl shadow-2xl self-start">
+                <div className="lg:col-span-4 bg-white border border-black/10 p-6 rounded-3xl shadow-sm self-start">
                   <h2 className="font-serif text-xl font-bold text-white mb-4 flex items-center gap-2">
-                    <Plus className="w-5 h-5 text-rose-500" />
+                    <Plus className="w-5 h-5 text-black" />
                     <span>Nueva Categoría</span>
                   </h2>
                   <form onSubmit={handleCreateCategory} className="space-y-4">
@@ -562,7 +562,7 @@ export default function AdminPage() {
                     <button
                       type="submit"
                       disabled={busy}
-                      className="w-full py-3 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-medium rounded-xl shadow-md transition text-sm flex items-center justify-center gap-2"
+                      className="w-full py-3 bg-black hover:bg-black/80 disabled:opacity-50 text-white font-medium rounded-xl shadow-sm transition text-sm flex items-center justify-center gap-2"
                     >
                       {busy && <Loader2 className="w-4 h-4 animate-spin" />}
                       Crear Categoría
@@ -577,18 +577,18 @@ export default function AdminPage() {
                   {categories.map((category) => (
                     <div
                       key={category.id}
-                      className="bg-[#121212] border border-rose-900/40 p-4 rounded-2xl shadow-xl flex items-center gap-4"
+                      className="bg-white border border-black/10 p-4 rounded-2xl shadow-sm flex items-center gap-4"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center">
-                        <Tags className="w-5 h-5 text-rose-400" />
+                      <div className="w-10 h-10 rounded-xl bg-black/15 border border-black/30 flex items-center justify-center">
+                        <Tags className="w-5 h-5 text-black" />
                       </div>
                       <div className="flex-1">
                         <h3 className="font-serif font-bold text-white">{category.name}</h3>
-                        <p className="text-[10px] font-mono text-rose-400">/{category.slug}</p>
+                        <p className="text-[10px] font-mono text-black">/{category.slug}</p>
                       </div>
                       <button
                         onClick={() => handleDeleteCategory(category.id)}
-                        className="p-2 text-rose-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition"
+                        className="p-2 text-black hover:text-red-400 hover:bg-red-500/10 rounded-lg transition"
                         title="Eliminar categoría"
                         aria-label={`Eliminar categoría ${category.name}`}
                       >
@@ -635,21 +635,21 @@ function MetricCard({
 }) {
   return (
     <div
-      className={`bg-[#121212] border rounded-3xl p-6 shadow-xl flex flex-col justify-between ${
-        accent ? 'border-rose-500/50' : 'border-rose-900/40'
+      className={`bg-white border rounded-3xl p-6 shadow-sm flex flex-col justify-between ${
+        accent ? 'border-black/20' : 'border-black/10'
       }`}
     >
       <div className="flex items-center justify-between">
-        <span className="text-xs uppercase tracking-wider text-rose-300/80 font-semibold">
+        <span className="text-xs uppercase tracking-wider text-black/60/80 font-semibold">
           {label}
         </span>
-        <div className="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+        <div className="w-9 h-9 rounded-xl bg-black/15 border border-black/30 flex items-center justify-center text-black">
           {icon}
         </div>
       </div>
       <div className="mt-3">
         <span className="font-serif text-3xl font-bold text-white">{value}</span>
-        {hint && <p className="text-xs text-rose-300/60 mt-1">{hint}</p>}
+        {hint && <p className="text-xs text-black/60/60 mt-1">{hint}</p>}
       </div>
     </div>
   )
@@ -691,24 +691,24 @@ function ResumenTab({ metrics, orders }: { metrics: DashboardMetrics; orders: Or
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-[#121212] border border-rose-900/40 p-6 rounded-3xl shadow-2xl">
+        <div className="bg-white border border-black/10 p-6 rounded-3xl shadow-sm">
           <h2 className="font-serif text-xl font-bold text-white mb-4 flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-amber-400" />
             Productos con stock bajo
           </h2>
           {metrics.lowStock.length === 0 ? (
-            <p className="text-sm text-rose-300/60">Todo el inventario está saludable. ✨</p>
+            <p className="text-sm text-black/60/60">Todo el inventario está saludable. ✨</p>
           ) : (
             <div className="space-y-3">
               {metrics.lowStock.map((product) => (
                 <div
                   key={product.id}
-                  className="flex items-center gap-3 bg-black/40 border border-rose-900/40 rounded-xl p-3"
+                  className="flex items-center gap-3 bg-[#F4F2EE] border border-black/10 rounded-xl p-3"
                 >
                   <img
                     src={product.images.split(',')[0].trim()}
                     alt={product.name}
-                    className="w-10 h-10 rounded-lg object-cover border border-rose-900/40"
+                    className="w-10 h-10 rounded-lg object-cover border border-black/10"
                   />
                   <span className="flex-1 text-sm text-white truncate">{product.name}</span>
                   <span
@@ -726,25 +726,25 @@ function ResumenTab({ metrics, orders }: { metrics: DashboardMetrics; orders: Or
           )}
         </div>
 
-        <div className="bg-[#121212] border border-rose-900/40 p-6 rounded-3xl shadow-2xl">
+        <div className="bg-white border border-black/10 p-6 rounded-3xl shadow-sm">
           <h2 className="font-serif text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <Truck className="w-5 h-5 text-rose-400" />
+            <Truck className="w-5 h-5 text-black" />
             Más vendidos
           </h2>
           {metrics.topSelling.length === 0 ? (
-            <p className="text-sm text-rose-300/60">Aún no hay ventas registradas.</p>
+            <p className="text-sm text-black/60/60">Aún no hay ventas registradas.</p>
           ) : (
             <div className="space-y-3">
               {metrics.topSelling.map((item, index) => (
                 <div
                   key={item.productId}
-                  className="flex items-center gap-3 bg-black/40 border border-rose-900/40 rounded-xl p-3"
+                  className="flex items-center gap-3 bg-[#F4F2EE] border border-black/10 rounded-xl p-3"
                 >
-                  <span className="w-7 h-7 rounded-lg bg-rose-600/20 border border-rose-500/30 text-rose-300 font-bold text-xs flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-lg bg-black/10 border border-black/30 text-black/60 font-bold text-xs flex items-center justify-center">
                     {index + 1}
                   </span>
-                  <span className="flex-1 text-sm text-white truncate">{item.name}</span>
-                  <span className="text-xs text-rose-300 font-semibold">
+                  <span className="flex-1 text-sm text-black truncate">{item.name}</span>
+                  <span className="text-xs text-black/60 font-semibold">
                     {item.sold} vendidos
                   </span>
                 </div>
@@ -754,23 +754,23 @@ function ResumenTab({ metrics, orders }: { metrics: DashboardMetrics; orders: Or
         </div>
       </div>
 
-      <div className="bg-[#121212] border border-rose-900/40 p-6 rounded-3xl shadow-2xl">
+      <div className="bg-white border border-black/10 p-6 rounded-3xl shadow-sm">
         <h2 className="font-serif text-xl font-bold text-white mb-4 flex items-center gap-2">
-          <ShoppingBag className="w-5 h-5 text-rose-400" />
+          <ShoppingBag className="w-5 h-5 text-black" />
           Pedidos por atender
         </h2>
         {pendingOrders.length === 0 ? (
-          <p className="text-sm text-rose-300/60">No hay pedidos pendientes. ¡Perfecto! 🎉</p>
+          <p className="text-sm text-black/60/60">No hay pedidos pendientes. ¡Perfecto! 🎉</p>
         ) : (
           <div className="space-y-3">
             {pendingOrders.map((order) => (
               <div
                 key={order.id}
-                className="flex flex-col sm:flex-row sm:items-center gap-3 bg-black/40 border border-rose-900/40 rounded-xl p-4"
+                className="flex flex-col sm:flex-row sm:items-center gap-3 bg-[#F4F2EE] border border-black/10 rounded-xl p-4"
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-white text-sm truncate">{order.customerName}</p>
-                  <p className="text-xs text-rose-300/60 truncate">
+                  <p className="text-xs text-black/60/60 truncate">
                     {order.customerPhone} &bull; {order.paymentMethod} &bull;{' '}
                     {formatPrice(order.totalAmount)}
                   </p>
@@ -816,7 +816,7 @@ function OrdersTab({
         Historial de Pedidos ({orders.length})
       </h2>
       {orders.length === 0 ? (
-        <div className="bg-[#121212] border border-rose-900/40 p-12 rounded-3xl text-center text-rose-300/60">
+        <div className="bg-white border border-black/10 p-12 rounded-3xl text-center text-black/60/60">
           <ShoppingBag className="w-12 h-12 mx-auto mb-3 stroke-1" />
           <p>No hay pedidos registrados todavía.</p>
         </div>
@@ -828,11 +828,11 @@ function OrdersTab({
           return (
             <div
               key={order.id}
-              className="bg-[#121212] border border-rose-900/40 p-6 rounded-3xl shadow-2xl space-y-5"
+              className="bg-white border border-black/10 p-6 rounded-3xl shadow-sm space-y-5"
             >
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-rose-900/40 pb-4">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-black/10 pb-4">
                 <div>
-                  <span className="text-xs font-mono text-rose-500">Orden ID: {order.id}</span>
+                  <span className="text-xs font-mono text-black">Orden ID: {order.id}</span>
                   <h3 className="font-serif font-bold text-white text-lg">
                     {order.customerName}
                   </h3>
@@ -841,7 +841,7 @@ function OrdersTab({
                   <span className={`px-3 py-1 rounded-full border text-xs font-semibold ${orderStatusStyle(order.status)}`}>
                     {orderStatusLabel(order.status)}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-black/15 border border-black/30 text-black/60 text-xs font-semibold">
                     {order.paymentMethod}
                   </span>
                   <span className="font-serif font-bold text-white text-lg">
@@ -850,26 +850,26 @@ function OrdersTab({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-rose-200/80">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-white/80">
                 <div>
-                  <span className="font-semibold block text-rose-300">Contacto:</span>
+                  <span className="font-semibold block text-black/60">Contacto:</span>
                   {order.customerEmail} - {order.customerPhone}
                 </div>
                 <div>
-                  <span className="font-semibold block text-rose-300">Dirección:</span>
+                  <span className="font-semibold block text-black/60">Dirección:</span>
                   {order.shippingAddress}, {order.city}
                 </div>
                 <div>
-                  <span className="font-semibold block text-rose-300">Fecha:</span>
+                  <span className="font-semibold block text-black/60">Fecha:</span>
                   {new Date(order.createdAt).toLocaleString()}
                 </div>
               </div>
 
               <div className="pt-2">
-                <span className="text-xs font-semibold uppercase text-rose-300 block mb-2">
+                <span className="text-xs font-semibold uppercase text-black/60 block mb-2">
                   Productos Comprados:
                 </span>
-                <div className="space-y-1 bg-black/40 p-3 rounded-xl border border-rose-900/40">
+                <div className="space-y-1 bg-[#F4F2EE] p-3 rounded-xl border border-black/10">
                   {order.items.map((item) => (
                     <div key={item.id} className="flex justify-between text-xs text-white">
                       <span>
@@ -885,7 +885,7 @@ function OrdersTab({
 
               {order.voucherUrl && (
                 <div className="pt-2">
-                  <span className="text-xs font-semibold uppercase text-rose-300 block mb-2">
+                  <span className="text-xs font-semibold uppercase text-black/60 block mb-2">
                     Comprobante de pago:
                   </span>
                   <a
@@ -897,7 +897,7 @@ function OrdersTab({
                     <img
                       src={order.voucherUrl}
                       alt="Comprobante de pago"
-                      className="w-28 h-36 object-cover rounded-xl border border-rose-500/50 hover:scale-105 transition"
+                      className="w-28 h-36 object-cover rounded-xl border border-black/20 hover:scale-105 transition"
                     />
                   </a>
                 </div>
@@ -905,7 +905,7 @@ function OrdersTab({
 
               {order.tracking && (
                 <div className="pt-1">
-                  <span className="text-xs font-semibold uppercase text-rose-300">
+                  <span className="text-xs font-semibold uppercase text-black/60">
                     Seguimiento:{' '}
                   </span>
                   <span className="text-sm text-white font-mono">{order.tracking}</span>
@@ -914,16 +914,16 @@ function OrdersTab({
 
               {order.adminNote && (
                 <div className="pt-1">
-                  <span className="text-xs font-semibold uppercase text-rose-300">
+                  <span className="text-xs font-semibold uppercase text-black/60">
                     Nota interna:{' '}
                   </span>
                   <span className="text-sm text-white">{order.adminNote}</span>
                 </div>
               )}
 
-              <div className="pt-3 border-t border-rose-900/40 space-y-5">
+              <div className="pt-3 border-t border-black/10 space-y-5">
                 <div>
-                  <span className="text-xs font-semibold uppercase text-rose-300 block mb-3">
+                  <span className="text-xs font-semibold uppercase text-black/60 block mb-3">
                     Progreso del pedido
                   </span>
                   <div className="flex items-center flex-wrap gap-1.5">
@@ -938,10 +938,10 @@ function OrdersTab({
                           title={`Marcar como ${orderStatusLabel(status)}`}
                           className={`px-3 py-1.5 rounded-full text-[11px] font-semibold border transition active:scale-95 ${
                             isCurrent
-                              ? 'bg-rose-600 border-rose-500 text-white shadow-md'
+                              ? 'bg-black border-black text-white shadow-sm'
                               : reached
-                              ? 'bg-rose-500/15 border-rose-500/40 text-rose-300 hover:bg-rose-500/25'
-                              : 'bg-black/40 border-rose-900/40 text-rose-300/40 hover:text-rose-200 hover:border-rose-700'
+                              ? 'bg-black/5 border-black/20 text-black/60 hover:bg-black/10'
+                              : 'bg-[#F4F2EE] border-black/10 text-black/40 hover:text-black hover:border-black/40'
                           }`}
                         >
                           {reached && !isCurrent && <Check className="w-3 h-3 inline mr-1" />}
@@ -963,7 +963,7 @@ function OrdersTab({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase text-rose-300 block mb-1.5 flex items-center gap-1">
+                    <label className="text-xs font-semibold uppercase text-black/60 block mb-1.5 flex items-center gap-1">
                       <Truck className="w-3.5 h-3.5" />
                       N° de seguimiento
                     </label>
@@ -980,7 +980,7 @@ function OrdersTab({
                       <button
                         onClick={() => onSaveTracking(order.id)}
                         disabled={savingField?.id === order.id && savingField.field === 'tracking'}
-                        className="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-sm transition shrink-0 flex items-center justify-center"
+                        className="px-3 py-2 rounded-xl bg-black hover:bg-black/80 disabled:opacity-50 text-white text-sm transition shrink-0 flex items-center justify-center"
                         aria-label="Guardar seguimiento"
                       >
                         {savingField?.id === order.id && savingField.field === 'tracking' ? (
@@ -993,7 +993,7 @@ function OrdersTab({
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold uppercase text-rose-300 block mb-1.5 flex items-center gap-1">
+                    <label className="text-xs font-semibold uppercase text-black/60 block mb-1.5 flex items-center gap-1">
                       <FileText className="w-3.5 h-3.5" />
                       Nota interna
                     </label>
@@ -1010,7 +1010,7 @@ function OrdersTab({
                       <button
                         onClick={() => onSaveNote(order.id)}
                         disabled={savingField?.id === order.id && savingField.field === 'note'}
-                        className="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-sm transition shrink-0 flex items-center justify-center"
+                        className="px-3 py-2 rounded-xl bg-black hover:bg-black/80 disabled:opacity-50 text-white text-sm transition shrink-0 flex items-center justify-center"
                         aria-label="Guardar nota"
                       >
                         {savingField?.id === order.id && savingField.field === 'note' ? (
@@ -1025,16 +1025,16 @@ function OrdersTab({
 
                 {order.statusHistory.length > 0 && (
                   <div>
-                    <span className="text-xs font-semibold uppercase text-rose-300 block mb-2">
+                    <span className="text-xs font-semibold uppercase text-black/60 block mb-2">
                       Historial
                     </span>
-                    <ol className="space-y-1.5 border-l border-rose-900/40 pl-4">
+                    <ol className="space-y-1.5 border-l border-black/10 pl-4">
                       {order.statusHistory.map((entry) => (
-                        <li key={entry.id} className="text-xs text-rose-200/80">
+                        <li key={entry.id} className="text-xs text-white/80">
                           <span className={`font-semibold ${orderStatusStyle(entry.status)} inline-block px-2 py-0.5 rounded-full text-[10px]`}>
                             {orderStatusLabel(entry.status)}
                           </span>{' '}
-                          <span className="text-rose-300/50">
+                          <span className="text-black/60/50">
                             {new Date(entry.createdAt).toLocaleString()}
                           </span>
                           {entry.note && <span className="text-white"> — {entry.note}</span>}
@@ -1066,8 +1066,8 @@ function TabButton({
       onClick={onClick}
       className={`px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap ${
         active
-          ? 'bg-rose-600 text-white shadow-sm'
-          : 'text-rose-300 hover:text-white hover:bg-white/5'
+          ? 'bg-black text-white shadow-sm'
+          : 'text-black/60 hover:text-black hover:bg-black/5'
       }`}
     >
       {children}

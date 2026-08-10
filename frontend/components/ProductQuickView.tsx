@@ -51,14 +51,14 @@ export function ProductQuickView({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative w-full max-w-3xl bg-[#121212] border border-rose-900/40 rounded-3xl shadow-2xl p-6 sm:p-8"
+            className="relative w-full max-w-3xl bg-white border border-black/10 rounded-3xl shadow-2xl p-6 sm:p-8"
           >
             <button
               onClick={onClose}
               aria-label="Cerrar"
-              className="absolute top-4 right-4 p-2 rounded-full text-rose-300 hover:text-white hover:bg-white/10 transition z-10"
+              className="absolute top-4 right-4 p-2 rounded-full text-black/60 hover:text-black hover:bg-black/5 transition z-10"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 stroke-[1.5]" />
             </button>
 
             <QuickViewBody product={product} />
@@ -102,7 +102,7 @@ function QuickViewBody({ product }: { product: QuickViewProduct }) {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div>
         <div
-          className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-rose-900/40 bg-black/40"
+          className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-black/10 bg-[#F4F2EE]"
           onMouseMove={handleZoom}
           onMouseEnter={() => setZoomed(true)}
           onMouseLeave={() => setZoomed(false)}
@@ -117,12 +117,12 @@ function QuickViewBody({ product }: { product: QuickViewProduct }) {
               transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
             }}
           />
-          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur text-rose-300 text-[10px] uppercase tracking-wider font-semibold flex items-center gap-1">
-            <ZoomIn className="w-3 h-3" />
+          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur text-white text-[10px] uppercase tracking-wider font-semibold flex items-center gap-1">
+            <ZoomIn className="w-3 h-3 stroke-[1.5]" />
             Pasa el cursor para ver en detalle
           </div>
           {lowStock && (
-            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-500/90 text-black text-[10px] font-bold uppercase tracking-wider">
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black text-white text-[10px] font-bold uppercase tracking-wider">
               ¡Solo {product.stock} en stock!
             </span>
           )}
@@ -137,8 +137,8 @@ function QuickViewBody({ product }: { product: QuickViewProduct }) {
                 aria-label={`Ver imagen ${index + 1}`}
                 className={`w-16 h-20 rounded-lg overflow-hidden border-2 transition ${
                   activeIndex === index
-                    ? 'border-rose-500'
-                    : 'border-rose-900/40 hover:border-rose-700'
+                    ? 'border-black'
+                    : 'border-black/15 hover:border-black/30'
                 }`}
               >
                 <img src={image} alt="" className="w-full h-full object-cover" />
@@ -149,17 +149,17 @@ function QuickViewBody({ product }: { product: QuickViewProduct }) {
       </div>
 
       <div className="flex flex-col">
-        <span className="text-[10px] uppercase tracking-widest text-rose-400 font-semibold">
+        <span className="text-[10px] uppercase tracking-widest text-black/60 font-semibold">
           {product.category.name}
         </span>
-        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black mt-1">
           {product.name}
         </h2>
 
-        <p className="mt-4 text-sm leading-relaxed text-rose-200/80">{product.description}</p>
+        <p className="mt-4 text-sm leading-relaxed text-black/70">{product.description}</p>
 
         <div className="mt-5 flex items-center gap-3">
-          <span className="font-serif text-3xl font-bold text-rose-400">
+          <span className="font-serif text-3xl font-bold text-black">
             {formatPrice(product.price)}
           </span>
           {soldOut && (
@@ -170,24 +170,24 @@ function QuickViewBody({ product }: { product: QuickViewProduct }) {
         </div>
 
         <div className="mt-6 flex items-center gap-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-rose-300">
+          <span className="text-xs font-semibold uppercase tracking-wider text-black/60">
             Cantidad
           </span>
-          <div className="flex items-center gap-2 bg-black/40 border border-rose-900/50 rounded-xl px-2 py-1.5">
+          <div className="flex items-center gap-2 bg-white border border-black/15 rounded-xl px-2 py-1.5">
             <button
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               aria-label="Disminuir cantidad"
-              className="p-1.5 rounded-lg text-rose-300 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-lg text-black/60 hover:text-black hover:bg-black/5 transition"
             >
-              <Minus className="w-4 h-4" />
+              <Minus className="w-4 h-4 stroke-[1.5]" />
             </button>
-            <span className="w-8 text-center font-semibold text-white text-sm">{quantity}</span>
+            <span className="w-8 text-center font-semibold text-black text-sm">{quantity}</span>
             <button
               onClick={() => setQuantity((q) => Math.min(product.stock || 1, q + 1))}
               aria-label="Aumentar cantidad"
-              className="p-1.5 rounded-lg text-rose-300 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-lg text-black/60 hover:text-black hover:bg-black/5 transition"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 stroke-[1.5]" />
             </button>
           </div>
         </div>
@@ -196,17 +196,17 @@ function QuickViewBody({ product }: { product: QuickViewProduct }) {
           <button
             disabled={soldOut}
             onClick={() => addToCart(cartPayload, quantity)}
-            className="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-semibold shadow-md transition flex items-center justify-center gap-2 text-sm"
+            className="w-full py-3.5 rounded-xl bg-black hover:bg-black/80 disabled:opacity-50 text-white uppercase tracking-[0.2em] text-xs font-semibold shadow-sm transition flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
             Agregar al carrito
           </button>
           <button
             disabled={soldOut}
             onClick={() => buyNow(cartPayload, quantity)}
-            className="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-rose-200 font-medium transition flex items-center justify-center gap-2 text-sm"
+            className="w-full py-3 rounded-xl bg-transparent border border-black/20 text-black uppercase tracking-[0.2em] hover:bg-black hover:text-white transition flex items-center justify-center gap-2 text-sm font-medium"
           >
-            <Zap className="w-4 h-4 text-rose-400" />
+            <Zap className="w-4 h-4 stroke-[1.5]" />
             Comprar ahora
           </button>
         </div>

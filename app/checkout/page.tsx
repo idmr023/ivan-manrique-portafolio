@@ -28,7 +28,7 @@ function CheckoutPageContent() {
         particleCount: 60,
         spread: 100,
         origin: { x: 0.2, y: 0.7 },
-        colors: ['#fb7185', '#ffffff'],
+        colors: ['#000000', '#F4F2EE', '#ffffff'],
       })
     }, 600)
     return () => clearTimeout(timer)
@@ -52,14 +52,14 @@ function CheckoutPageContent() {
 
   if (cart.length === 0) {
     return (
-      <div className="min-h-screen bg-[#0d0d0d] text-white flex flex-col items-center justify-center px-4">
-        <h1 className="font-serif text-2xl font-bold text-white mb-2">No hay productos en el carrito</h1>
-        <p className="text-rose-300/70 mb-6">Agrega productos para proceder al pago.</p>
+      <div className="min-h-screen bg-[#F9F8F6] text-black flex flex-col items-center justify-center px-4">
+        <h1 className="font-serif text-2xl font-bold text-black mb-2">No hay productos en el carrito</h1>
+        <p className="text-black/60 mb-6">Agrega productos para proceder al pago.</p>
         <Link
           href="/carrito"
-          className="px-8 py-3.5 bg-rose-600 hover:bg-rose-500 text-white font-medium rounded-full shadow-lg transition flex items-center gap-2"
+          className="px-8 py-3.5 bg-black hover:bg-black/80 text-white uppercase tracking-[0.2em] text-xs font-semibold rounded-full shadow-sm transition flex items-center gap-2"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
           <span>Ver Carrito</span>
         </Link>
       </div>
@@ -67,17 +67,17 @@ function CheckoutPageContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d] text-white pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F9F8F6] text-black pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         <Link
           href="/carrito"
-          className="inline-flex items-center gap-2 text-rose-400 hover:text-white font-medium text-xs tracking-wider uppercase transition"
+          className="inline-flex items-center gap-2 text-black/60 hover:text-black font-medium text-xs tracking-wider uppercase transition"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
           <span>Regresar al Carrito</span>
         </Link>
 
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">Pasarela de Pagos & Envío</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-black">Pasarela de Pagos & Envío</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <CheckoutForm
@@ -88,8 +88,8 @@ function CheckoutPageContent() {
             onSuccess={handleSuccess}
           />
 
-          <div className="lg:col-span-5 bg-[#121212] border border-rose-900/40 p-8 rounded-3xl space-y-6 shadow-2xl sticky top-28">
-            <h2 className="font-serif text-xl font-bold text-white border-b border-rose-900/50 pb-4">
+          <div className="lg:col-span-5 bg-white border border-black/10 p-8 rounded-3xl space-y-6 shadow-sm sticky top-28">
+            <h2 className="font-serif text-xl font-bold text-black border-b border-black/10 pb-4">
               Resumen del Pedido
             </h2>
             <div className="space-y-4 max-h-72 overflow-y-auto pr-2">
@@ -98,33 +98,33 @@ function CheckoutPageContent() {
                   <img
                     src={item.images}
                     alt={item.name}
-                    className="w-14 h-14 object-cover rounded-xl border border-rose-900/40"
+                    className="w-14 h-14 object-cover rounded-xl border border-black/10"
                   />
                   <div className="flex-1">
-                    <h3 className="font-serif font-semibold text-white text-sm line-clamp-1">
+                    <h3 className="font-serif font-semibold text-black text-sm line-clamp-1">
                       {item.name}
                     </h3>
-                    <p className="text-xs text-rose-300/70">Cant: {item.quantity}</p>
+                    <p className="text-xs text-black/60">Cant: {item.quantity}</p>
                   </div>
-                  <span className="font-semibold text-white text-sm">
+                  <span className="font-semibold text-black text-sm">
                     {formatPrice(item.price * item.quantity)}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="pt-4 border-t border-rose-900/50 space-y-2 text-sm text-rose-200/80">
+            <div className="pt-4 border-t border-black/10 space-y-2 text-sm text-black/70">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span>{formatPrice(totalPrice)}</span>
               </div>
               <div className="flex justify-between">
                 <span>Envíos a todo el Perú</span>
-                <span className="text-rose-400">Calculado por zona</span>
+                <span className="text-black">Calculado por zona</span>
               </div>
-              <div className="flex justify-between text-lg font-serif font-bold text-white pt-3 border-t border-rose-900/50">
+              <div className="flex justify-between text-lg font-serif font-bold text-black pt-3 border-t border-black/10">
                 <span>Total a Pagar</span>
-                <span className="text-rose-400">{formatPrice(totalPrice)}</span>
+                <span className="text-black">{formatPrice(totalPrice)}</span>
               </div>
             </div>
           </div>
@@ -141,9 +141,9 @@ export default function CheckoutPage() {
   // Show a loading screen while auth state is being fetched from the server.
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0d0d0d] text-white flex flex-col items-center justify-center px-4">
-        <div className="w-10 h-10 border-4 border-rose-500 border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-rose-300/70 text-sm">Verificando sesión...</p>
+      <div className="min-h-screen bg-[#F9F8F6] text-black flex flex-col items-center justify-center px-4">
+        <div className="w-10 h-10 border-4 border-black border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="text-black/60 text-sm">Verificando sesión...</p>
       </div>
     )
   }
@@ -151,26 +151,26 @@ export default function CheckoutPage() {
   // Require login to proceed to checkout / view payment details
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#0d0d0d] text-white flex flex-col items-center justify-center px-4">
-        <div className="p-4 bg-rose-950/20 border border-rose-500/30 rounded-full mb-6">
-          <Lock className="w-8 h-8 text-rose-400 animate-pulse" />
+      <div className="min-h-screen bg-[#F9F8F6] text-black flex flex-col items-center justify-center px-4">
+        <div className="p-4 bg-black/5 border border-black/10 rounded-full mb-6">
+          <Lock className="w-8 h-8 text-black stroke-[1.5] animate-pulse" />
         </div>
-        <h1 className="font-serif text-3xl font-bold text-white mb-2 text-center">Inicia sesión para proceder al pago</h1>
-        <p className="text-rose-300/70 mb-8 max-w-md text-center text-sm sm:text-base">
+        <h1 className="font-serif text-3xl font-bold text-black mb-2 text-center">Inicia sesión para proceder al pago</h1>
+        <p className="text-black/60 mb-8 max-w-md text-center text-sm sm:text-base">
           Debes iniciar sesión o registrarte para completar tu pedido y adjuntar tu comprobante de pago de forma segura.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 w-full max-w-xs sm:max-w-none justify-center">
           <button
             onClick={() => setModalOpen(true)}
-            className="px-8 py-3.5 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-full shadow-lg shadow-rose-950/50 hover:shadow-rose-600/20 active:scale-[0.98] transition-all duration-300 text-center cursor-pointer"
+            className="px-8 py-3.5 bg-black hover:bg-black/80 text-white uppercase tracking-[0.2em] text-xs font-semibold rounded-full shadow-sm active:scale-[0.98] transition-all duration-300 text-center cursor-pointer"
           >
             Iniciar Sesión / Registrarse
           </button>
           <Link
             href="/carrito"
-            className="px-8 py-3.5 bg-transparent border border-rose-900/50 hover:border-rose-500 text-rose-300 hover:text-white font-semibold rounded-full transition-all duration-300 text-center flex items-center justify-center gap-2"
+            className="px-8 py-3.5 bg-transparent border border-black/20 text-black uppercase tracking-[0.2em] hover:bg-black hover:text-white font-semibold rounded-full transition-all duration-300 text-center flex items-center justify-center gap-2"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
             <span>Regresar al Carrito</span>
           </Link>
         </div>

@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d0d0d;
-  --foreground: #ffffff;
+  --background: #F9F8F6;
+  --foreground: #121212;
+  --bg-bone: #F4F2EE;
+  --bg-white: #FFFFFF;
+  --color-black: #000000;
+  --color-charcoal: #121212;
 }
 
 @theme inline {
@@ -13,6 +17,12 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  border-radius: 0px !important;
+}
+
+/* Force border-radius: 0px across quiet luxury UI components */
+*, *::before, *::after {
+  border-radius: 0px !important;
 }
 
 .cart-open {

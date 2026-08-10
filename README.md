@@ -15,7 +15,7 @@ Construida con **Next.js 16 (App Router)**, **Prisma + PostgreSQL (Neon)**, **Ta
 - **Panel de administración** (`/admin`): **dashboard con métricas** (ventas del mes, pedidos por atender, stock bajo, más vendidos), CRUD de productos con **multi-imagen**, categorías y gestión completa de pedidos con visualización del comprobante.
 - **Cuentas y roles**: registro e inicio de sesión con autenticación segura. Solo el rol `ADMIN` (Sharol) ve y accede al panel de administración.
 - **Reseñas protegidas**: solo usuarios con sesión iniciada publican reseñas (1–5 estrellas), guardadas en la base de datos y mostradas en la sección de testimonios.
-- **Botón flotante de WhatsApp** integrado con el tema rose/dark.
+- **Botón flotante de WhatsApp** integrado con el tema Quiet Luxury.
 - **Correos por SMTP** (Gmail): notificación de inicio de sesión, comprobante de pago al correo de Sharol y recuperación de contraseña.
 - **31 tests unitarios** (Vitest), **CI** con GitHub Actions, lint y typecheck.
 
@@ -141,7 +141,7 @@ sharol-tienda/
 
 Next.js 16 · React 19 · Prisma 6 · PostgreSQL (Neon) · Tailwind CSS 4 · Framer Motion · GSAP · lucide-react · jsonwebtoken · nodemailer · Vitest
 
-## 🎨 Estilo
+## 🎨 Estilo — Quiet Luxury
 
-Tema oscuro (`#0d0d0d`) con acentos rose, tipografías Playfair Display (serif) + Inter (sans).
+Diseño minimalista, editorial y sofisticado. Paleta de alto contraste: fondos beige hueso/arena (`#F9F8F6`, `#F4F2EE`), negro sólido (`#000000`–`#121212`) para textos, CTAs y footer, y blanco puro (`#FFFFFF`) como respiro visual. Sin bordes redondeados (border-radius: 0). Tipografías: **Playfair Display** (serif, títulos y logotipo) + **Inter** (sans-serif geométrica, menús y botones en mayúsculas con letter-spacing amplio). Íconos line-art (trazos 1.5px). Divisores finos de 1px. Top bar de anuncios negra. Footer negro con beneficios.
 WhatsApp de contacto: **916 663 318**.

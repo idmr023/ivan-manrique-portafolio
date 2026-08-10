@@ -27,7 +27,7 @@ import { orderStatusLabel, orderStatusStyle } from '@frontend/lib/orderStatus'
 type Mode = 'login' | 'register' | 'forgot'
 
 const inputClasses =
-  'w-full pl-10 pr-3 py-2.5 rounded-xl bg-black/40 border border-rose-900/50 focus:outline-none focus:border-rose-500 text-white text-sm placeholder:text-rose-300/40 transition'
+  'w-full pl-10 pr-3 py-2.5 rounded-xl bg-[#F4F2EE] border border-black/15 focus:outline-none focus:border-black text-black text-sm placeholder:text-black/40 transition'
 
 interface OrderItem {
   id: string
@@ -95,14 +95,14 @@ export function AccountModal({
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             className={`relative w-full ${
               user ? 'max-w-lg' : 'max-w-md'
-            } bg-[#121212] border border-rose-900/40 rounded-3xl shadow-2xl p-6 sm:p-8`}
+            } bg-white border border-black/10 rounded-3xl shadow-2xl p-6 sm:p-8`}
           >
             <button
               onClick={onClose}
               aria-label="Cerrar"
-              className="absolute top-4 right-4 p-2 rounded-full text-rose-300 hover:text-white hover:bg-white/10 transition"
+              className="absolute top-4 right-4 p-2 rounded-full text-black/60 hover:text-black hover:bg-black/5 transition"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 stroke-[1.5]" />
             </button>
 
             {user ? (
@@ -124,24 +124,24 @@ function LoggedInPanel({ onClose }: { onClose: () => void }) {
 
   const tabClasses = (active: boolean) =>
     `flex-1 py-2 rounded-lg text-sm font-medium transition ${
-      active ? 'bg-rose-600 text-white shadow-sm' : 'text-rose-300 hover:text-white hover:bg-white/5'
+      active ? 'bg-black text-white shadow-sm' : 'text-black/60 hover:text-black hover:bg-black/5'
     }`
 
   return (
     <div>
       <div className="flex items-center gap-3 mb-5">
-        <div className="w-12 h-12 rounded-full bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
-          <User className="w-5 h-5 text-rose-400" />
+        <div className="w-12 h-12 rounded-full bg-black/5 border border-black/10 flex items-center justify-center shrink-0">
+          <User className="w-5 h-5 stroke-[1.5] text-black" />
         </div>
         <div className="min-w-0">
-          <h2 className="font-serif text-xl font-bold text-white truncate">
+          <h2 className="font-serif text-xl font-bold text-black truncate">
             Hola, {user.name.split(' ')[0]}
           </h2>
-          <p className="text-xs text-rose-200/70 truncate">{user.email}</p>
+          <p className="text-xs text-black/70 truncate">{user.email}</p>
         </div>
       </div>
 
-      <div className="flex bg-black/40 border border-rose-900/50 p-1 rounded-xl mb-5">
+      <div className="flex bg-[#F4F2EE] border border-black/10 p-1 rounded-xl mb-5">
         <button onClick={() => setTab('profile')} className={tabClasses(tab === 'profile')}>
           Mi Perfil
         </button>
@@ -157,9 +157,9 @@ function LoggedInPanel({ onClose }: { onClose: () => void }) {
           <a
             href="/admin"
             onClick={onClose}
-            className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-medium transition text-sm flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-black hover:bg-black/80 text-white uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
           >
-            <ShieldCheck className="w-4 h-4" />
+            <ShieldCheck className="w-4 h-4 stroke-[1.5]" />
             Ir a Administración
           </a>
         )}
@@ -168,9 +168,9 @@ function LoggedInPanel({ onClose }: { onClose: () => void }) {
             await logout()
             onClose()
           }}
-          className="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-rose-200 transition text-sm flex items-center justify-center gap-2"
+          className="w-full py-3 rounded-xl bg-transparent border border-black/20 text-black hover:bg-black hover:text-white transition text-sm flex items-center justify-center gap-2"
         >
-          <LogOut className="w-4 h-4" />
+          <LogOut className="w-4 h-4 stroke-[1.5]" />
           Cerrar sesión
         </button>
       </div>
@@ -220,40 +220,40 @@ function ProfilePanel() {
       {!editing ? (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3 bg-black/30 border border-rose-900/40 rounded-xl px-4 py-3 w-full">
-              <User className="w-4 h-4 text-rose-400 shrink-0" />
+            <div className="flex items-center gap-3 bg-[#F4F2EE] border border-black/10 rounded-xl px-4 py-3 w-full">
+              <User className="w-4 h-4 stroke-[1.5] text-black/60 shrink-0" />
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-wider text-rose-300/50">Nombre</p>
-                <p className="text-sm text-white truncate">{user.name}</p>
+                <p className="text-[10px] uppercase tracking-wider text-black/50">Nombre</p>
+                <p className="text-sm text-black truncate">{user.name}</p>
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-3 bg-black/30 border border-rose-900/40 rounded-xl px-4 py-3">
-            <Mail className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="flex items-center gap-3 bg-[#F4F2EE] border border-black/10 rounded-xl px-4 py-3">
+            <Mail className="w-4 h-4 stroke-[1.5] text-black/60 shrink-0" />
             <div className="min-w-0">
-              <p className="text-[10px] uppercase tracking-wider text-rose-300/50">Correo</p>
-              <p className="text-sm text-white truncate">{user.email}</p>
+              <p className="text-[10px] uppercase tracking-wider text-black/50">Correo</p>
+              <p className="text-sm text-black truncate">{user.email}</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 bg-black/30 border border-rose-900/40 rounded-xl px-4 py-3">
-            <Phone className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="flex items-center gap-3 bg-[#F4F2EE] border border-black/10 rounded-xl px-4 py-3">
+            <Phone className="w-4 h-4 stroke-[1.5] text-black/60 shrink-0" />
             <div className="min-w-0">
-              <p className="text-[10px] uppercase tracking-wider text-rose-300/50">Teléfono</p>
-              <p className="text-sm text-white truncate">{user.phone ?? '—'}</p>
+              <p className="text-[10px] uppercase tracking-wider text-black/50">Teléfono</p>
+              <p className="text-sm text-black truncate">{user.phone ?? '—'}</p>
             </div>
           </div>
           <button
             onClick={startEditing}
-            className="w-full py-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-600/40 text-rose-300 hover:text-white font-medium transition text-sm flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-black/5 hover:bg-black/10 border border-black/15 text-black font-medium transition text-sm flex items-center justify-center gap-2"
           >
-            <Pencil className="w-4 h-4" />
+            <Pencil className="w-4 h-4 stroke-[1.5]" />
             Editar perfil
           </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="relative">
-            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type="text"
               required
@@ -265,7 +265,7 @@ function ProfilePanel() {
             />
           </div>
           <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type="email"
               required
@@ -277,7 +277,7 @@ function ProfilePanel() {
             />
           </div>
           <div className="relative">
-            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type="tel"
               value={phone}
@@ -290,12 +290,12 @@ function ProfilePanel() {
           </div>
 
           {error && (
-            <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2.5">
+            <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5">
               {error}
             </p>
           )}
           {success && (
-            <p className="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-2.5">
+            <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5">
               Perfil actualizado correctamente.
             </p>
           )}
@@ -304,16 +304,16 @@ function ProfilePanel() {
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-rose-200 transition text-sm font-medium"
+              className="flex-1 py-3 rounded-xl bg-transparent border border-black/20 text-black hover:bg-black hover:text-white transition text-sm font-medium"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-medium transition text-sm flex items-center justify-center gap-2"
+              className="flex-1 py-3 rounded-xl bg-black hover:bg-black/80 disabled:opacity-50 text-white uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              {busy && <Loader2 className="w-4 h-4 animate-spin" />}
+              {busy && <Loader2 className="w-4 h-4 stroke-[1.5] animate-spin" />}
               Guardar
             </button>
           </div>
@@ -344,20 +344,20 @@ function OrdersPanel() {
   return (
     <div className="max-h-[50vh] overflow-y-auto pr-1 space-y-3">
       {error && (
-        <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2.5">
+        <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5">
           {error}
         </p>
       )}
       {orders === null && !error && (
         <div className="flex justify-center py-8">
-          <Loader2 className="w-6 h-6 text-rose-400 animate-spin" />
+          <Loader2 className="w-6 h-6 stroke-[1.5] text-black/60 animate-spin" />
         </div>
       )}
       {orders !== null && orders.length === 0 && (
         <div className="text-center py-8">
-          <ShoppingBag className="w-10 h-10 text-rose-500/40 mx-auto mb-3" />
-          <p className="text-sm text-rose-200/70">Aún no tienes compras registradas.</p>
-          <p className="text-xs text-rose-200/50 mt-1">
+          <ShoppingBag className="w-10 h-10 stroke-[1.5] text-black/30 mx-auto mb-3" />
+          <p className="text-sm text-black/70">Aún no tienes compras registradas.</p>
+          <p className="text-xs text-black/50 mt-1">
             Cuando realices tu primer pedido aparecerá aquí con su seguimiento.
           </p>
         </div>
@@ -373,28 +373,28 @@ function OrderCard({ order }: { order: UserOrder }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="bg-black/30 border border-rose-900/40 rounded-xl overflow-hidden">
+    <div className="bg-[#F4F2EE] border border-black/10 rounded-xl overflow-hidden">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="w-full text-left px-4 py-3 hover:bg-white/5 transition flex items-center gap-3"
+        className="w-full text-left px-4 py-3 hover:bg-black/5 transition flex items-center gap-3"
       >
-        <Package className="w-5 h-5 text-rose-400 shrink-0" />
+        <Package className="w-5 h-5 stroke-[1.5] text-black/60 shrink-0" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
             <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${orderStatusStyle(order.status)}`}>
               {orderStatusLabel(order.status)}
             </span>
-            <span className="text-[11px] text-rose-200/50">{formatDate(order.createdAt)}</span>
+            <span className="text-[11px] text-black/50">{formatDate(order.createdAt)}</span>
           </div>
-          <p className="text-sm text-white mt-1 truncate">
+          <p className="text-sm text-black mt-1 truncate">
             {order.items.map((i) => i.product.name).join(', ')}
           </p>
-          <p className="text-xs text-rose-200/70 mt-0.5">
+          <p className="text-xs text-black/70 mt-0.5">
             {order.items.reduce((acc, i) => acc + i.quantity, 0)} producto(s) ·{' '}
             {formatPrice(order.totalAmount)}
           </p>
         </div>
-        <ChevronLeft className={`w-4 h-4 text-rose-400 shrink-0 transition-transform ${open ? '-rotate-90' : 'rotate-0'}`} />
+        <ChevronLeft className={`w-4 h-4 stroke-[1.5] text-black/60 shrink-0 transition-transform ${open ? '-rotate-90' : 'rotate-0'}`} />
       </button>
 
       <AnimatePresence>
@@ -406,30 +406,30 @@ function OrderCard({ order }: { order: UserOrder }) {
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="px-4 pb-4 space-y-2 border-t border-rose-900/30">
-              <p className="text-[10px] uppercase tracking-wider text-rose-300/50 pt-3">Detalle</p>
+            <div className="px-4 pb-4 space-y-2 border-t border-black/10">
+              <p className="text-[10px] uppercase tracking-wider text-black/50 pt-3">Detalle</p>
               {order.items.map((item) => (
                 <div key={item.id} className="flex items-center gap-3 text-sm">
-                  <span className="text-rose-300/60 w-6 text-right">{item.quantity}×</span>
-                  <span className="text-white flex-1">{item.product.name}</span>
-                  <span className="text-rose-200/70">{formatPrice(item.price * item.quantity)}</span>
+                  <span className="text-black/60 w-6 text-right">{item.quantity}×</span>
+                  <span className="text-black flex-1">{item.product.name}</span>
+                  <span className="text-black/70">{formatPrice(item.price * item.quantity)}</span>
                 </div>
               ))}
               <div className="flex items-center justify-between text-sm pt-1">
-                <span className="text-rose-200/70">Total</span>
-                <span className="text-white font-semibold">{formatPrice(order.totalAmount)}</span>
+                <span className="text-black/70">Total</span>
+                <span className="text-black font-semibold">{formatPrice(order.totalAmount)}</span>
               </div>
 
               {order.tracking && (
-                <div className="flex items-center gap-2 text-xs text-rose-200/80 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2">
-                  <Truck className="w-3.5 h-3.5 text-rose-400" />
+                <div className="flex items-center gap-2 text-xs text-black/70 bg-[#F4F2EE] border border-black/10 rounded-lg px-3 py-2">
+                  <Truck className="w-3.5 h-3.5 stroke-[1.5] text-black/60" />
                   Seguimiento: {order.tracking}
                 </div>
               )}
 
               {(order.status === 'ENVIADO' || order.status === 'ENTREGADO') && !order.tracking && (
-                <div className="flex items-center gap-2 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-3 py-2">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 stroke-[1.5]" />
                   Tu pedido está en camino. Comparte el número de pedido con Sharol si necesitas el código de seguimiento.
                 </div>
               )}
@@ -579,13 +579,13 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <>
-      <div className="flex bg-black/40 border border-rose-900/50 p-1 rounded-xl mb-6">
+      <div className="flex bg-[#F4F2EE] border border-black/10 p-1 rounded-xl mb-6">
         <button
           onClick={() => switchMode('login')}
           className={`flex-1 py-2 rounded-lg text-sm font-medium transition ${
             mode === 'login'
-              ? 'bg-rose-600 text-white shadow-sm'
-              : 'text-rose-300 hover:text-white hover:bg-white/5'
+              ? 'bg-black text-white shadow-sm'
+              : 'text-black/60 hover:text-black hover:bg-black/5'
           }`}
         >
           Iniciar sesión
@@ -594,18 +594,18 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
           onClick={() => switchMode('register')}
           className={`flex-1 py-2 rounded-lg text-sm font-medium transition ${
             mode === 'register'
-              ? 'bg-rose-600 text-white shadow-sm'
-              : 'text-rose-300 hover:text-white hover:bg-white/5'
+              ? 'bg-black text-white shadow-sm'
+              : 'text-black/60 hover:text-black hover:bg-black/5'
           }`}
         >
           Crear cuenta
         </button>
       </div>
 
-      <h2 className="font-serif text-xl font-bold text-white mb-1">
+      <h2 className="font-serif text-xl font-bold text-black mb-1">
         {mode === 'login' ? 'Bienvenida de vuelta' : 'Crea tu cuenta'}
       </h2>
-      <p className="text-xs text-rose-300/70 mb-5">
+      <p className="text-xs text-black/60 mb-5">
         {mode === 'login'
           ? 'Ingresa para llevar tu exclusividad a otro nivel.'
           : 'Únete a la comunidad Sharol y compra al instante.'}
@@ -614,7 +614,7 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
       <form onSubmit={handleSubmit} className="space-y-3.5">
         {mode === 'register' && (
           <div className="relative">
-            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type="text"
               required
@@ -628,7 +628,7 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
         )}
 
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
           <input
             type="email"
             required
@@ -642,7 +642,7 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
 
         {mode === 'register' && (
           <div className="relative">
-            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type="tel"
               required
@@ -657,7 +657,7 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
         )}
 
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
           <input
             type={showPassword ? 'text' : 'password'}
             required
@@ -671,15 +671,15 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
             type="button"
             onClick={() => setShowPassword((s) => !s)}
             aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-rose-400 hover:text-rose-200 transition"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-black/60 hover:text-black transition"
           >
-            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            {showPassword ? <EyeOff className="w-4 h-4 stroke-[1.5]" /> : <Eye className="w-4 h-4 stroke-[1.5]" />}
           </button>
         </div>
 
         {mode === 'register' && (
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type={showPassword ? 'text' : 'password'}
               required
@@ -693,7 +693,7 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
         )}
 
         {mode === 'register' && (
-          <p className="text-[11px] text-rose-300/50 leading-relaxed">
+          <p className="text-[11px] text-black/50 leading-relaxed">
             Mínimo 8 caracteres con mayúsculas, minúsculas y números.
           </p>
         )}
@@ -707,9 +707,9 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
               setError(null)
               setForgotOk(null)
             }}
-            className="text-xs text-rose-300/70 hover:text-rose-200 transition flex items-center gap-1.5"
+            className="text-xs text-black/60 hover:text-black transition flex items-center gap-1.5"
           >
-            <KeyRound className="w-3.5 h-3.5" />
+            <KeyRound className="w-3.5 h-3.5 stroke-[1.5]" />
             Olvidé mi contraseña
           </button>
         )}
@@ -718,7 +718,7 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
           <motion.p
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2.5"
+            className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5"
           >
             {error}
           </motion.p>
@@ -727,9 +727,9 @@ function AuthForm({ onSuccess }: { onSuccess: () => void }) {
         <button
           type="submit"
           disabled={busy || loading}
-          className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-medium shadow-md transition text-sm flex items-center justify-center gap-2"
+          className="w-full py-3 rounded-xl bg-black hover:bg-black/80 disabled:opacity-50 text-white uppercase tracking-[0.2em] text-xs font-semibold shadow-md transition flex items-center justify-center gap-2"
         >
-          {busy && <Loader2 className="w-4 h-4 animate-spin" />}
+          {busy && <Loader2 className="w-4 h-4 stroke-[1.5] animate-spin" />}
           {mode === 'login' ? 'Ingresar' : 'Crear cuenta'}
         </button>
       </form>
@@ -778,21 +778,21 @@ function ForgotForm({
     <>
       <button
         onClick={onBack}
-        className="flex items-center gap-1.5 text-xs text-rose-300/70 hover:text-rose-200 transition mb-4"
+        className="flex items-center gap-1.5 text-xs text-black/60 hover:text-black transition mb-4"
       >
-        <ChevronLeft className="w-4 h-4" />
+        <ChevronLeft className="w-4 h-4 stroke-[1.5]" />
         Volver
       </button>
 
-      <h2 className="font-serif text-xl font-bold text-white mb-1">Recuperar contraseña</h2>
-      <p className="text-xs text-rose-300/70 mb-5">
+      <h2 className="font-serif text-xl font-bold text-black mb-1">Recuperar contraseña</h2>
+      <p className="text-xs text-black/60 mb-5">
         {step === 'email'
           ? 'Ingresa tu correo y te enviaremos un código de 6 dígitos.'
           : 'Ingresa el código recibido en tu correo y tu nueva contraseña.'}
       </p>
 
       {ok && (
-        <p className="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-2.5 mb-4">
+        <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5 mb-4">
           {ok}
         </p>
       )}
@@ -800,7 +800,7 @@ function ForgotForm({
       {step === 'email' ? (
         <form onSubmit={onRequestCode} className="space-y-3.5">
           <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type="email"
               required
@@ -812,23 +812,23 @@ function ForgotForm({
             />
           </div>
           {error && (
-            <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2.5">
+            <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5">
               {error}
             </p>
           )}
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-medium shadow-md transition text-sm flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-black hover:bg-black/80 disabled:opacity-50 text-white uppercase tracking-[0.2em] text-xs font-semibold shadow-md transition flex items-center justify-center gap-2"
           >
-            {busy && <Loader2 className="w-4 h-4 animate-spin" />}
+            {busy && <Loader2 className="w-4 h-4 stroke-[1.5] animate-spin" />}
             Enviar código
           </button>
         </form>
       ) : (
         <form onSubmit={onReset} className="space-y-3.5">
           <div className="relative">
-            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type="text"
               required
@@ -841,7 +841,7 @@ function ForgotForm({
             />
           </div>
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type={showPassword ? 'text' : 'password'}
               required
@@ -853,7 +853,7 @@ function ForgotForm({
             />
           </div>
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-400" />
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 stroke-[1.5] text-black/60" />
             <input
               type={showPassword ? 'text' : 'password'}
               required
@@ -864,20 +864,20 @@ function ForgotForm({
               autoComplete="new-password"
             />
           </div>
-          <p className="text-[11px] text-rose-300/50 leading-relaxed">
+          <p className="text-[11px] text-black/50 leading-relaxed">
             Mínimo 8 caracteres con mayúsculas, minúsculas y números.
           </p>
           {error && (
-            <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2.5">
+            <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5">
               {error}
             </p>
           )}
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-medium shadow-md transition text-sm flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-black hover:bg-black/80 disabled:opacity-50 text-white uppercase tracking-[0.2em] text-xs font-semibold shadow-md transition flex items-center justify-center gap-2"
           >
-            {busy && <Loader2 className="w-4 h-4 animate-spin" />}
+            {busy && <Loader2 className="w-4 h-4 stroke-[1.5] animate-spin" />}
             Restablecer contraseña
           </button>
         </form>

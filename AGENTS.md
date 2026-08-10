@@ -66,9 +66,9 @@ Los pedidos hechos con sesión quedan vinculados a `Order.userId`; el cliente lo
 
 `SOLICITADO → CONFIRMADO → EN_PREPARACION → ENVIADO → ENTREGADO` (+ `CANCELADO` restores stock). PATCH `/api/admin/orders/[id]` also handles `tracking` and `adminNote`. Statuses are centralized in `backend/validation/orders.ts` (ORDER_STATUSES); labels/colors in `frontend/lib/orderStatus.ts`.
 
-## Style
+## Style — Quiet Luxury
 
-Dark theme `#0d0d0d`, rose accents, Playfair Display (serif) + Inter (sans). WhatsApp: **916 663 318**.
+Minimalista, editorial y sofisticado. Paleta de alto contraste: fondos beige hueso/arena (`#F9F8F6`, `#F4F2EE`), negro sólido (`#000000`–`#121212`) para textos, CTAs, top bar y footer, blanco puro (`#FFFFFF`) como respiro visual (ej. franja de categorías). **Ausencia total de border-radius** (global CSS fuerza `border-radius: 0 !important`). Tipografías: **Playfair Display** (serif, títulos/logotipo) + **Inter** (sans-serif geométrica, menús/botones en mayúsculas con letter-spacing amplio). Íconos line-art (trazos 1.5px). Divisores finos de 1px. CTAs: bloques negros rectangulares con texto blanco, hover opacidad o invertido. WhatsApp: **916 663 318**.
 
 ## Documentation
 

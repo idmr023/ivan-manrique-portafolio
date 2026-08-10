@@ -95,7 +95,7 @@ export function TestimonialsSection() {
   }
 
   return (
-    <section className="bg-[#0d0d0d] py-24 sm:py-32 px-6 sm:px-12">
+    <section className="bg-[#F9F8F6] py-24 sm:py-32 px-6 sm:px-12">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -104,11 +104,11 @@ export function TestimonialsSection() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <span className="text-xs uppercase tracking-[0.3em] text-rose-400 font-semibold">
+          <span className="text-xs uppercase tracking-[0.3em] text-black/60 font-semibold">
             Clientes felices
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white mt-3">
-            Lo que dicen <span className="text-rose-400 italic">de nosotras</span>
+          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-black mt-3">
+            Lo que dicen <span className="text-black italic">de nosotras</span>
           </h2>
         </motion.div>
 
@@ -119,15 +119,15 @@ export function TestimonialsSection() {
           transition={{ duration: 0.55 }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative bg-[#121212] border border-rose-900/40 rounded-3xl p-10 sm:p-14 text-center shadow-2xl"
+          className="relative bg-white border border-black/10 rounded-3xl p-10 sm:p-14 text-center shadow-sm"
         >
           {loading ? (
-            <div className="min-h-[10rem] flex items-center justify-center text-rose-300">
-              <Loader2 className="w-7 h-7 animate-spin" />
+            <div className="min-h-[10rem] flex items-center justify-center text-black/60">
+              <Loader2 className="w-7 h-7 animate-spin stroke-[1.5]" />
             </div>
           ) : current ? (
             <>
-              <Quote className="w-10 h-10 text-rose-500/30 mx-auto mb-6" />
+              <Quote className="w-10 h-10 text-black/20 stroke-[1.5] mx-auto mb-6" />
 
               <div className="min-h-[10rem] flex flex-col justify-center">
                 <AnimatePresence mode="wait">
@@ -138,7 +138,7 @@ export function TestimonialsSection() {
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.4 }}
                   >
-                    <p className="font-serif text-xl sm:text-2xl text-white leading-relaxed">
+                    <p className="font-serif text-xl sm:text-2xl text-black leading-relaxed">
                       “{current.comment}”
                     </p>
                     <div className="flex items-center justify-center gap-1 mt-6">
@@ -147,15 +147,15 @@ export function TestimonialsSection() {
                           key={star}
                           className={`w-4 h-4 ${
                             star < current.rating
-                              ? 'fill-rose-400 text-rose-400'
-                              : 'fill-rose-900/30 text-rose-900/50'
+                              ? 'fill-black text-black'
+                              : 'fill-black/10 text-black/10'
                           }`}
                         />
                       ))}
                     </div>
                     <footer className="mt-4">
-                      <p className="font-semibold text-rose-300">{current.name}</p>
-                      <p className="text-xs text-rose-300/50 mt-0.5">{current.city}</p>
+                      <p className="font-semibold text-black">{current.name}</p>
+                      <p className="text-xs text-black/50 mt-0.5">{current.city}</p>
                     </footer>
                   </motion.blockquote>
                 </AnimatePresence>
@@ -168,14 +168,14 @@ export function TestimonialsSection() {
                     onClick={() => setIndex(dot)}
                     aria-label={`Ver reseña ${dot + 1}`}
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      dot === safeIndex ? 'w-6 bg-rose-500' : 'w-2 bg-rose-900 hover:bg-rose-700'
+                      dot === safeIndex ? 'w-6 bg-black' : 'w-2 bg-black/20 hover:bg-black/40'
                     }`}
                   />
                 ))}
               </div>
             </>
           ) : (
-            <p className="min-h-[10rem] flex items-center justify-center text-rose-300/60">
+            <p className="min-h-[10rem] flex items-center justify-center text-black/40">
               Sé la primera en dejar una reseña.
             </p>
           )}
@@ -188,12 +188,12 @@ export function TestimonialsSection() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8"
         >
-          <p className="text-sm text-rose-200/60">¿Quieres compartir tu experiencia?</p>
+          <p className="text-sm text-black/40">¿Quieres compartir tu experiencia?</p>
           <button
             onClick={openReview}
-            className="inline-flex items-center gap-2 text-sm px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-medium shadow-md transition active:scale-95"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black hover:bg-black/80 text-white uppercase tracking-[0.2em] text-xs font-semibold shadow-md transition active:scale-95"
           >
-            {user ? <PenLine className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
+            {user ? <PenLine className="w-4 h-4 stroke-[1.5]" /> : <Lock className="w-4 h-4 stroke-[1.5]" />}
             {user ? 'Escribir una reseña' : 'Inicia sesión para reseñar'}
           </button>
         </motion.div>

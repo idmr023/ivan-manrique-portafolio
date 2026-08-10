@@ -17,9 +17,9 @@ export function Toast() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
-            className="flex items-center gap-2.5 bg-white text-rose-950 font-medium text-sm pl-3.5 pr-5 py-3 rounded-full shadow-2xl border border-rose-100"
+            className="flex items-center gap-2.5 bg-black text-white font-medium text-sm pl-3.5 pr-5 py-3 rounded-full shadow-lg border border-black"
           >
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-white stroke-[1.5] shrink-0" />
             <span>{toast.message}</span>
           </motion.div>
         )}

@@ -56,42 +56,42 @@ function buildHtml(order: {
     .join('')
 
   return `
-  <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#f7f7f7;padding:24px;border-radius:12px;">
-    <div style="background:#0d0d0d;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0;text-align:center;">
+  <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;background:#F9F8F6;padding:24px;border-radius:0;">
+    <div style="background:#000000;color:#ffffff;padding:20px 24px;border-radius:0;text-align:center;">
       <h1 style="margin:0;font-size:20px;letter-spacing:2px;">SHAROL TIENDA</h1>
-      <p style="margin:4px 0 0;font-size:12px;color:#fda4af;">Nuevo pedido pendiente de verificación</p>
+      <p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.6);">Nuevo pedido pendiente de verificación</p>
     </div>
-    <div style="background:#fff;padding:24px;border-radius:0 0 12px 12px;color:#333;">
-      <h2 style="margin:0 0 16px;font-size:18px;">Pedido <span style="font-family:monospace;color:#e11d48;">#${order.id}</span></h2>
+    <div style="background:#FFFFFF;padding:24px;border-radius:0;color:#121212;border:1px solid rgba(0,0,0,0.1);">
+      <h2 style="margin:0 0 16px;font-size:18px;">Pedido <span style="font-family:monospace;color:#000000;">#${order.id}</span></h2>
 
       <table style="width:100%;border-collapse:collapse;font-size:14px;">
         <tr>
-          <td style="padding:4px 0;color:#888;">Cliente</td>
+          <td style="padding:4px 0;color:rgba(0,0,0,0.6);">Cliente</td>
           <td style="padding:4px 0;text-align:right;font-weight:600;">${order.customerName}</td>
         </tr>
         <tr>
-          <td style="padding:4px 0;color:#888;">Correo</td>
+          <td style="padding:4px 0;color:rgba(0,0,0,0.6);">Correo</td>
           <td style="padding:4px 0;text-align:right;">${order.customerEmail}</td>
         </tr>
         <tr>
-          <td style="padding:4px 0;color:#888;">Celular / WhatsApp</td>
+          <td style="padding:4px 0;color:rgba(0,0,0,0.6);">Celular / WhatsApp</td>
           <td style="padding:4px 0;text-align:right;">${order.customerPhone}</td>
         </tr>
         <tr>
-          <td style="padding:4px 0;color:#888;">Envío</td>
+          <td style="padding:4px 0;color:rgba(0,0,0,0.6);">Envío</td>
           <td style="padding:4px 0;text-align:right;">${order.shippingAddress}, ${order.city}</td>
         </tr>
         <tr>
-          <td style="padding:4px 0;color:#888;">Método de pago</td>
+          <td style="padding:4px 0;color:rgba(0,0,0,0.6);">Método de pago</td>
           <td style="padding:4px 0;text-align:right;font-weight:600;">${paymentLabel(order.paymentMethod)}</td>
         </tr>
         <tr>
-          <td style="padding:4px 0;color:#888;">Fecha</td>
+          <td style="padding:4px 0;color:rgba(0,0,0,0.6);">Fecha</td>
           <td style="padding:4px 0;text-align:right;">${new Date(order.createdAt).toLocaleString('es-PE')}</td>
         </tr>
       </table>
 
-      <h3 style="margin:20px 0 8px;font-size:14px;color:#555;">Productos</h3>
+      <h3 style="margin:20px 0 8px;font-size:14px;color:rgba(0,0,0,0.6);">Productos</h3>
       <table style="width:100%;border-collapse:collapse;">
         <thead>
           <tr style="background:#f1f1f1;">
@@ -103,10 +103,10 @@ function buildHtml(order: {
       </table>
 
       <p style="text-align:right;font-size:18px;font-weight:700;margin:16px 0 0;">
-        Total: <span style="color:#e11d48;">S/ ${order.totalAmount.toFixed(2)}</span>
+        Total: <span style="color:#000000;">S/ ${order.totalAmount.toFixed(2)}</span>
       </p>
 
-      <div style="margin-top:20px;padding:14px 16px;background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;font-size:13px;color:#9f1239;">
+      <div style="margin-top:20px;padding:14px 16px;background:#F4F2EE;border:1px solid rgba(0,0,0,0.1);border-radius:0;font-size:13px;color:#121212;">
         El comprobante de pago va adjunto en este correo. Verifica que el monto coincida con el total
         y confirma el pedido en el panel de administración.
       </div>

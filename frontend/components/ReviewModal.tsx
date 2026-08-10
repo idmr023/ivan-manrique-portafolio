@@ -6,7 +6,7 @@ import { X, Star, Loader2, MessageSquareHeart } from 'lucide-react'
 import { useAuth } from '@frontend/context/AuthContext'
 
 const inputClasses =
-  'w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-rose-900/50 focus:outline-none focus:border-rose-500 text-white text-sm placeholder:text-rose-300/40 transition'
+  'w-full px-3.5 py-2.5 rounded-xl bg-[#F4F2EE] border border-black/15 focus:outline-none focus:border-black text-black text-sm placeholder:text-black/40 transition'
 
 export function ReviewModal({
   isOpen,
@@ -43,14 +43,14 @@ export function ReviewModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative w-full max-w-lg bg-[#121212] border border-rose-900/40 rounded-3xl shadow-2xl p-6 sm:p-8"
+            className="relative w-full max-w-lg bg-white border border-black/10 rounded-3xl shadow-2xl p-6 sm:p-8"
           >
             <button
               onClick={onClose}
               aria-label="Cerrar"
-              className="absolute top-4 right-4 p-2 rounded-full text-rose-300 hover:text-white hover:bg-white/10 transition"
+              className="absolute top-4 right-4 p-2 rounded-full text-black/60 hover:text-black hover:bg-black/5 transition"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 stroke-[1.5]" />
             </button>
 
             <ReviewForm onSuccess={onClose} onPublished={onPublished} />
@@ -103,19 +103,19 @@ function ReviewForm({
   return (
     <>
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-11 h-11 rounded-full bg-rose-500/15 border border-rose-500/30 flex items-center justify-center">
-          <MessageSquareHeart className="w-5 h-5 text-rose-400" />
+        <div className="w-11 h-11 rounded-full bg-black/5 border border-black/10 flex items-center justify-center">
+          <MessageSquareHeart className="w-5 h-5 stroke-[1.5] text-black" />
         </div>
         <div>
-          <h2 className="font-serif text-xl font-bold text-white">Comparte tu experiencia</h2>
-          <p className="text-xs text-rose-300/70">Tu opinión hace crecer esta comunidad.</p>
+          <h2 className="font-serif text-xl font-bold text-black">Comparte tu experiencia</h2>
+          <p className="text-xs text-black/60">Tu opinión hace crecer esta comunidad.</p>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-300 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-black/60 mb-1">
               Nombre
             </label>
             <input
@@ -129,7 +129,7 @@ function ReviewForm({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-300 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-black/60 mb-1">
               Ciudad
             </label>
             <input
@@ -145,7 +145,7 @@ function ReviewForm({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-300 mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-black/60 mb-1.5">
             Tu calificación
           </label>
           <div className="flex items-center gap-1.5">
@@ -160,8 +160,8 @@ function ReviewForm({
                 <Star
                   className={`w-7 h-7 transition ${
                     star <= rating
-                      ? 'fill-rose-400 text-rose-400'
-                      : 'fill-rose-900/30 text-rose-900/50 hover:text-rose-500'
+                      ? 'fill-black text-black'
+                      : 'fill-black/10 text-black/10 hover:text-black/40'
                   }`}
                 />
               </button>
@@ -170,7 +170,7 @@ function ReviewForm({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-300 mb-1">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-black/60 mb-1">
             Comentario
           </label>
           <textarea
@@ -188,7 +188,7 @@ function ReviewForm({
           <motion.p
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2.5"
+            className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5"
           >
             {error}
           </motion.p>
@@ -197,9 +197,9 @@ function ReviewForm({
         <button
           type="submit"
           disabled={busy}
-          className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-medium shadow-md transition text-sm flex items-center justify-center gap-2"
+          className="w-full py-3 rounded-xl bg-black hover:bg-black/80 disabled:opacity-50 text-white uppercase tracking-[0.2em] text-xs font-semibold shadow-md transition flex items-center justify-center gap-2"
         >
-          {busy && <Loader2 className="w-4 h-4 animate-spin" />}
+          {busy && <Loader2 className="w-4 h-4 stroke-[1.5] animate-spin" />}
           Publicar reseña
         </button>
       </form>

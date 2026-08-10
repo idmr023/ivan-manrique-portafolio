@@ -19,12 +19,12 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
 }
 
 export const ORDER_STATUS_STYLES: Record<OrderStatus, string> = {
-  SOLICITADO: 'bg-amber-500/15 border-amber-500/40 text-amber-300',
-  CONFIRMADO: 'bg-sky-500/15 border-sky-500/40 text-sky-300',
-  EN_PREPARACION: 'bg-violet-500/15 border-violet-500/40 text-violet-300',
-  ENVIADO: 'bg-rose-500/15 border-rose-500/40 text-rose-300',
-  ENTREGADO: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300',
-  CANCELADO: 'bg-red-500/15 border-red-500/40 text-red-300',
+  SOLICITADO: 'bg-amber-50 border-amber-200 text-amber-800',
+  CONFIRMADO: 'bg-sky-50 border-sky-200 text-sky-700',
+  EN_PREPARACION: 'bg-violet-50 border-violet-200 text-violet-700',
+  ENVIADO: 'bg-rose-50 border-rose-200 text-rose-700',
+  ENTREGADO: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+  CANCELADO: 'bg-red-50 border-red-200 text-red-700',
 }
 
 export function orderStatusLabel(status: string): string {
@@ -32,7 +32,7 @@ export function orderStatusLabel(status: string): string {
 }
 
 export function orderStatusStyle(status: string): string {
-  return ORDER_STATUS_STYLES[status as OrderStatus] ?? 'bg-white/10 border-white/20 text-white'
+  return ORDER_STATUS_STYLES[status as OrderStatus] ?? 'bg-black/5 border-black/10 text-black/60'
 }
 
 export function orderStatusPipeline(current: string): OrderStatus[] {
