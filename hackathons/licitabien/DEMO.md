@@ -26,7 +26,18 @@ La demo **en vivo** depende de testnet, de una wallet y del backend en Render. S
    - Respuestas de la API y del `aiScore` desde `src/demo/`.
    - Guion: publicar licitación → 3 ofertas selladas → revelación → adjudicación por puntaje compuesto → credencial EAS emitida.
 
-## 4. Seguridad
+## 4. Librerías de Solidity (`contracts/lib/`)
+
+En el repo original eran submódulos de git. **En el portafolio no lo son**: un submódulo anidado sin `.gitmodules` en la raíz rompe el clonado de Netlify y Vercel. `contracts/lib/` está en `.gitignore` y se descarga con:
+
+```bash
+bash hackathons/licitabien/contracts/install-libs.sh   # forge-std, OpenZeppelin y EAS en sus commits fijados
+cd hackathons/licitabien/contracts && forge test
+```
+
+No volver a agregarlas como submódulos. `.gitmodules.original` queda solo como referencia.
+
+## 5. Seguridad
 
 - Nunca versionar `PRIVATE_KEY`, `.env` ni `.env.local` (los `.env.example` están vacíos).
 - Las direcciones de contratos en testnet son públicas: pueden quedarse.

@@ -49,3 +49,6 @@ prisma/*.db
 *Zone.Identifier
 .opencode/
 backend/check_tables.*
+
+# Librerías de Foundry: se descargan con contracts/install-libs.sh
+contracts/lib/

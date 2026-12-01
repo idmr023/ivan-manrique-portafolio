@@ -98,6 +98,7 @@ En ambos casos, actualizar los textos en `src/i18n/{es,en,pt}.json` si usan clav
 
 - **Nunca** versionar `.env`, `.env.local` ni `serviceAccount*.json` (ya están en `.gitignore`). Usar `.env.example` con valores vacíos.
 - `demos/proyecto-saas`, `hackathons/ayni` y `hackathons/licitabien` se importaron con historial completo. Se revisó que no hubiera secretos: solo existen `.env.example`. En `hackathon-licitabien` nunca se versiona `PRIVATE_KEY`.
+- **Nada de submódulos de git** dentro de `demos/` ni `hackathons/`: Netlify falla al clonar si hay un submódulo sin `.gitmodules` en la raíz. Las dependencias externas se descargan con un script (ej. `hackathons/licitabien/contracts/install-libs.sh`).
 - `demos/app-estudio-juridico` se importó con su historial **reescrito** para quitar un `.env` con claves. **No hacer `git subtree pull` desde el repo original de esa demo**: volvería a traer el secreto. Desde ahora, `demos/` es la fuente de verdad de las tres demos importadas.
 - La API key web de Firebase en `app-estudio-juridico` es pública por diseño. Igual debe estar restringida por dominio en Google Cloud y protegida con reglas de Firestore. En modo demo no se usa Firebase.
 
