@@ -25,7 +25,7 @@ Hoy la tarjeta solo enlaza al código. Cuando la demo esté publicada, agregar `
 
 ## 4. Checklist
 
-- [ ] `build:demo` (Vite) con salida en `demos/hackathon-ayni/out`.
+- [ ] `build:demo` (Vite) con salida en `hackhaton/hackathon-ayni/out`.
 - [ ] Adaptador de datos (Firestore | demo) + seed desde `datos/`.
 - [ ] Modo Barrio y Modo Minka funcionando sin red.
 - [ ] IA y DNI simulados. PWA apagada en demo.

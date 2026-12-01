@@ -211,7 +211,7 @@ export function getPortfolioData(i18n: Record<string, string>) {
     },
   ];
 
-  const REPO_TREE = 'https://github.com/idmr023/ivan-manrique-portafolio/tree/main/demos';
+  const REPO_TREE = 'https://github.com/idmr023/ivan-manrique-portafolio/tree/main';
 
   const hackathons: HackathonItem[] = [
     {
@@ -224,7 +224,7 @@ export function getPortfolioData(i18n: Record<string, string>) {
       team: i18n.HACK_AYNI_TEAM,
       bullets: i18n.HACK_AYNI_BULLETS.split(' | '),
       techs: i18n.HACK_AYNI_TECHS.split(' | '),
-      repo: `${REPO_TREE}/hackathon-ayni`,
+      repo: `${REPO_TREE}/hackhaton/hackathon-ayni`,
     },
     {
       id: 'licitabien',
@@ -238,7 +238,7 @@ export function getPortfolioData(i18n: Record<string, string>) {
       techs: i18n.HACK_LICITABIEN_TECHS.split(' | '),
       image: i18n.PROJ_LICITABIEN_IMAGE,
       demo: i18n.PROJ_LICITABIEN_DEMO,
-      repo: `${REPO_TREE}/hackathon-licitabien`,
+      repo: `${REPO_TREE}/hackhaton/hackathon-licitabien`,
     },
   ];
 

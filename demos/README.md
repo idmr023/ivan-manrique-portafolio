@@ -10,15 +10,15 @@ Cada carpeta es un proyecto independiente. Las convenciones comunes (URL, modo d
 | `cosmetologia-yvette` | Centro de Estética Yvette | Next 14 + Express + Drizzle/Neon + Telegram/Gemini | 🟡 Importada, falta modo demo | `/projects/demos/cosmetologia-yvette/` *(hoy: maqueta HTML antigua)* | [`cosmetologia-yvette/DEMO.md`](cosmetologia-yvette/DEMO.md) |
 | `app-estudio-juridico` | Portal de estudio jurídico | React (CRA) + Express + Firebase | 🔴 Importada, código incompleto | — | [`app-estudio-juridico/DEMO.md`](app-estudio-juridico/DEMO.md) |
 | `proyecto-saas` | SaaS Orchestrator (sistemas para MYPES) | React 19 + Vite + Express + Prisma + Docker | 🟡 Importada, falta modo demo | — | [`proyecto-saas/DEMO.md`](proyecto-saas/DEMO.md) |
-| `hackathon-ayni` | Ayni, Hackathon UTP × El Comercio 2026 | React 19 + Vite PWA + Firebase + Gemini | 🟡 Importada, falta modo demo | — *(sección Hackathones, solo código)* | [`hackathon-ayni/DEMO.md`](hackathon-ayni/DEMO.md) |
-| `hackathon-licitabien` | LicitaBien, ETH Lima Hackathon 2026 | Solidity/Foundry + NestJS + Next 16 + Wagmi | ✅ Demo externa en Vercel | Enlace externo *(sección Hackathones)* | [`hackathon-licitabien/DEMO.md`](hackathon-licitabien/DEMO.md) |
+| `../hackhaton/hackathon-ayni` | Ayni, Hackathon UTP × El Comercio 2026 | React 19 + Vite PWA + Firebase + Gemini | 🟡 Importada, falta modo demo | — *(sección Hackathones, solo código)* | [`DEMO.md`](../hackhaton/hackathon-ayni/DEMO.md) |
+| `../hackhaton/hackathon-licitabien` | LicitaBien, ETH Lima Hackathon 2026 | Solidity/Foundry + NestJS + Next 16 + Wagmi | ✅ Demo externa en Vercel | Enlace externo *(sección Hackathones)* | [`DEMO.md`](../hackhaton/hackathon-licitabien/DEMO.md) |
 
 Estados: ✅ publicada · 🟡 funciona con backend, falta convertirla a demo estática · 🔴 requiere reparar código antes de convertirla.
 
 **Dónde se enlaza cada demo en el portafolio:**
 - Trabajo para un cliente o empresa → **Experiencia** (`experience[].demo`).
 - Proyecto personal → **Proyectos** (`projects`).
-- Hackathon → **Hackathones** (`hackathons`, componente `src/components/sections/Hackathons.tsx`). Las carpetas de hackathon llevan el prefijo `hackathon-`.
+- Hackathon → **Hackathones** (`hackathons`, componente `src/components/sections/Hackathons.tsx`). El código de los hackathones vive en `../hackhaton/`, no en esta carpeta.
 
 ## Orden recomendado de trabajo
 

@@ -6,7 +6,7 @@
 
 En la sección **Hackathones** del portafolio (entrada `licitabien` en `hackathons` de `src/lib/data.ts`, textos `HACK_LICITABIEN_*`). Ya **no** está en Proyectos.
 
-La tarjeta enlaza a la demo desplegada en Vercel (`PROJ_LICITABIEN_DEMO`) y al código en `demos/hackathon-licitabien`.
+La tarjeta enlaza a la demo desplegada en Vercel (`PROJ_LICITABIEN_DEMO`) y al código en `hackhaton/hackathon-licitabien`.
 
 ## 2. Estado actual
 
