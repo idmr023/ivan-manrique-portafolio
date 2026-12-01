@@ -92,7 +92,7 @@ Igual que en Sharol: `install()` a nivel de módulo en un archivo `'use client'`
 - [ ] Desactivar Service Worker en demo.
 - [ ] Simulaciones: QR, chat del asistente, bandeja de notificaciones.
 - [ ] `npm run build:demo` → `node scripts/publish-demo.mjs cosmetologia-yvette` (raíz). Esto reemplaza la maqueta HTML antigua.
-- [ ] Actualizar la entrada `cosmetologia-yvette` en `src/lib/data.ts`. Hoy dice "HTML5 | CSS3 | JavaScript" y "sin backend": cambiar `techs` y `desc` al stack real (Next 14, Express, Drizzle, Neon, Gemini, Playwright).
+- [ ] Yvette ya **no** está en Proyectos: se enlaza desde **Experiencia** (`experience[].demo` en `src/lib/data.ts`, con la URL `/projects/demos/cosmetologia-yvette/index.html`). Al publicar, solo hay que verificar que esa URL abre la demo nueva y que las viñetas `EXP_YVETTE_*` de `src/i18n/{es,en,pt}.json` reflejan el stack real.
 - [ ] Adaptar 3 a 5 specs de Playwright para que corran contra el build demo (flujo público de reserva, cierre de caja y canje de puntos).
 
 ## 6. Criterios de aceptación

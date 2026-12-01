@@ -83,7 +83,11 @@ node scripts/publish-demo.mjs <id>       # reemplaza public/projects/demos/<id>
 npm run build                            # el portafolio debe seguir compilando
 ```
 
-Después, registrar o actualizar la demo en `src/lib/data.ts` (`demo: '/projects/demos/<id>/index.html'`), con sus textos en `src/i18n/{es,en,pt}.json` si el proyecto usa claves i18n, y en `src/lib/projects-tracker.ts`.
+Después, enlazar la demo en `src/lib/data.ts` según su origen:
+- **Trabajo para una empresa o cliente que figura en Experiencia** (Ripnel, Yvette, GreenLine…): campo `demo` del `ExperienceItem` correspondiente. Se muestra como "Demo:" en la terminal de Experiencia. **No** se duplica en Proyectos.
+- **Proyecto personal, académico o de hackathon:** entrada en `projects` (`demo: '/projects/demos/<id>/index.html'`), su categoría en `src/components/sections/Projects.tsx` y, si aplica, `GRID_IDS` en `ProjectsGrid.tsx`.
+
+En ambos casos, actualizar los textos en `src/i18n/{es,en,pt}.json` si usan claves i18n, y `src/lib/projects-tracker.ts`.
 
 ## 4. Reglas de seguridad
 

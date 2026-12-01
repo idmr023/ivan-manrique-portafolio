@@ -36,6 +36,8 @@ export interface ExperienceItem {
   bullets: string[];
   /** Live site of the company/product, shown as a clickable link. */
   url?: string;
+  /** Demo del proyecto alojada en este portafolio (p. ej. /demo/index.html). */
+  demo?: string;
 }
 
 export interface Cert {
@@ -101,18 +103,6 @@ export function getPortfolioData(i18n: Record<string, string>) {
 
   const projects: Project[] = [
     {
-      id: 'ripnel',
-      title: i18n.PROJ_RIPNEL_TITLE,
-      problem: i18n.PROJ_RIPNEL_PROBLEM,
-      desc: i18n.PROJ_RIPNEL_DESC,
-      result: i18n.PROJ_RIPNEL_RESULT,
-      techs: i18n.PROJ_RIPNEL_TECHS,
-      image: i18n.PROJ_RIPNEL_IMAGE,
-      demo: "/demo/index.html",
-      repo: i18n.PROJ_RIPNEL_REPO,
-      featured: true,
-    },
-    {
       id: 'commercial-bi',
       title: i18n.PROJ_COMMERCIAL_BI_TITLE,
       problem: i18n.PROJ_COMMERCIAL_BI_PROBLEM,
@@ -137,18 +127,6 @@ export function getPortfolioData(i18n: Record<string, string>) {
       featured: false,
     },
     {
-      id: 'social-eda',
-      title: i18n.PROJ_SOCIAL_EDA_TITLE,
-      problem: i18n.PROJ_SOCIAL_EDA_PROBLEM,
-      desc: i18n.PROJ_SOCIAL_EDA_DESC,
-      result: i18n.PROJ_SOCIAL_EDA_RESULT,
-      techs: i18n.PROJ_SOCIAL_EDA_TECHS,
-      image: i18n.PROJ_SOCIAL_EDA_IMAGE,
-      demo: i18n.PROJ_SOCIAL_EDA_DEMO,
-      repo: i18n.PROJ_SOCIAL_EDA_REPO,
-      featured: false,
-    },
-    {
       id: 'ollas-comunes',
       title: 'Ollas Comunes',
       problem: 'Las ollas comunes enfrentan desafíos en: registro y seguimiento de beneficiarios, control de inventario de insumos, planificación de menús y recetas, trazabilidad de entregas de comida, coordinación entre organizaciones y distritos.',
@@ -169,18 +147,6 @@ export function getPortfolioData(i18n: Record<string, string>) {
       techs: 'Laravel 11 | Livewire 3 | Alpine.js | Tailwind CSS | PostgreSQL | PHP 8.2 | Docker | Gemini AI',
       image: '/projects/gestionalo.png',
       demo: '/projects/demos/gestionalo-demo/demo.html',
-      repo: '#',
-      featured: false,
-    },
-    {
-      id: 'cosmetologia-yvette',
-      title: 'Centro de Estética Yvette',
-      problem: 'Centro de estética con más de 15 años de experiencia necesitaba una presencia web moderna y un panel administrativo mobile-first para gestionar citas, servicios e inventario.',
-      desc: 'Landing page responsiva con secciones de servicios, información del centro, equipo de especialistas y accesos directos. Panel administrativo mobile-first con tarjetas apiladas, cambio de pestañas interactivo (Dashboard, Citas, Servicios, Inventario) y métricas simuladas. Diseñado para demostraciones rápidas sin backend ni base de datos.',
-      result: 'Landing page profesional + panel administrativo funcional para gestión del centro de estética.',
-      techs: 'HTML5 | CSS3 | JavaScript | Mobile-first Design',
-      image: '/projects/cosmetologia-yvette.png',
-      demo: '/projects/demos/cosmetologia-yvette/index.html',
       repo: '#',
       featured: false,
     },
@@ -220,6 +186,7 @@ export function getPortfolioData(i18n: Record<string, string>) {
     {
       role: i18n.EXP_RIPNEL_ROLE,
       period: i18n.EXP_RIPNEL_PERIOD,
+      demo: '/demo/index.html',
       bullets: [i18n.EXP_RIPNEL_1, i18n.EXP_RIPNEL_2, i18n.EXP_RIPNEL_3],
     },
     {
@@ -230,6 +197,7 @@ export function getPortfolioData(i18n: Record<string, string>) {
     {
       role: i18n.EXP_YVETTE_ROLE,
       period: i18n.EXP_YVETTE_PERIOD,
+      demo: '/projects/demos/cosmetologia-yvette/index.html',
       bullets: [i18n.EXP_YVETTE_1, i18n.EXP_YVETTE_2, i18n.EXP_YVETTE_3],
     },
   ];
