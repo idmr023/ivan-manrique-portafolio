@@ -53,11 +53,11 @@ export default function DataTable<T>({
 
   const displayData = onSearch
     ? data
-    : data.filter((item: any) => {
+    : data.filter((item) => {
         if (!searchValue) return true
         const query = searchValue.toLowerCase()
         return columns.some((col) => {
-          const val = item[col.key]
+          const val = (item as Record<string, unknown>)[col.key]
           return val != null && String(val).toLowerCase().includes(query)
         })
       })

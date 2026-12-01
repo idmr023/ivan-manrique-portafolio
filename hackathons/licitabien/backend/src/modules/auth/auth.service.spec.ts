@@ -397,7 +397,7 @@ describe('AuthService', () => {
       expect(res.otpauthUri.startsWith('otpauth://totp/')).toBe(true);
       expect(repository.updateUser).toHaveBeenCalledWith(
         'user-1',
-        expect.objectContaining({ totpSecret: expect.any(String) }),
+        expect.objectContaining({ totpSecret: expect.any(String) as string }),
       );
     });
 

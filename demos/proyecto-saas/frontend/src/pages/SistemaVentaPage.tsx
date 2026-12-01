@@ -8,6 +8,7 @@ import { toast } from "sonner"
 import { Send, CheckCircle2 } from "lucide-react"
 import { dockerOrchestrator } from "@/lib/config"
 import { useTranslation } from "react-i18next"
+import { apiErrorMessage } from "@/lib/utils"
 
 interface TicketForm {
   cliente: string
@@ -45,8 +46,8 @@ export default function SistemaVentaPage() {
       await dockerOrchestrator.post("/api/tickets", form)
       setEnviado(true)
       toast.success(t("sistema.ticket_creado"))
-    } catch (err: any) {
-      const msg = err?.response?.data?.error || t("sistema.error_servidor")
+    } catch (err: unknown) {
+      const msg = apiErrorMessage(err, t("sistema.error_servidor"))
       setError(msg)
       toast.error(msg)
     } finally {

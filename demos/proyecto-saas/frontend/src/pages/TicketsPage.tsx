@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -57,17 +57,22 @@ export default function TicketsPage() {
   const [updating, setUpdating] = useState<string | null>(null)
   const [assigning, setAssigning] = useState<string | null>(null)
 
-  const fetchTickets = async () => {
+  const loadTickets = useCallback(
+    () =>
+      dockerOrchestrator
+        .get("/api/tickets")
+        .then((res) => {
+          setTickets(res.data.tickets)
+          if (res.data.colaboradores) setColaboradores(res.data.colaboradores)
+        })
+        .catch(() => toast.error(t("tickets.error_cargar")))
+        .finally(() => setLoading(false)),
+    [t]
+  )
+
+  const fetchTickets = () => {
     setLoading(true)
-    try {
-      const res = await dockerOrchestrator.get("/api/tickets")
-      setTickets(res.data.tickets)
-      if (res.data.colaboradores) setColaboradores(res.data.colaboradores)
-    } catch {
-      toast.error(t("tickets.error_cargar"))
-    } finally {
-      setLoading(false)
-    }
+    return loadTickets()
   }
 
   const updateStatus = async (id: string, estado: string) => {
@@ -97,7 +102,10 @@ export default function TicketsPage() {
     }
   }
 
-  useEffect(() => { fetchTickets() }, [])
+  // Carga inicial: `loading` ya empieza en true; los setState ocurren en callbacks asíncronos.
+  useEffect(() => {
+    loadTickets()
+  }, [loadTickets])
 
   const filtered = tickets.filter((t) =>
     !search ||

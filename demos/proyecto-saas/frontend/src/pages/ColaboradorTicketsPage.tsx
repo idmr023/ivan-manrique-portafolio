@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -31,20 +31,24 @@ export default function ColaboradorTicketsPage() {
   const [loading, setLoading] = useState(true)
   const [updating, setUpdating] = useState<string | null>(null)
 
-  useEffect(() => {
-    fetchTickets()
-  }, [])
+  const loadTickets = useCallback(
+    () =>
+      dockerOrchestrator
+        .get("/api/tickets")
+        .then((res) => setTickets(res.data.tickets))
+        .catch(() => toast.error(t("tickets.error_cargar")))
+        .finally(() => setLoading(false)),
+    [t]
+  )
 
-  const fetchTickets = async () => {
+  // Carga inicial: `loading` ya empieza en true; los setState ocurren en callbacks asíncronos.
+  useEffect(() => {
+    loadTickets()
+  }, [loadTickets])
+
+  const fetchTickets = () => {
     setLoading(true)
-    try {
-      const res = await dockerOrchestrator.get("/api/tickets")
-      setTickets(res.data.tickets)
-    } catch {
-      toast.error(t("tickets.error_cargar"))
-    } finally {
-      setLoading(false)
-    }
+    return loadTickets()
   }
 
   const updateStatus = async (id: string, estado: string) => {

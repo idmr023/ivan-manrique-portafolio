@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
 import { dockerOrchestrator } from "@/lib/config"
+import { apiErrorMessage } from "@/lib/utils"
 
 export type UserRole = "admin" | "colaborador"
 
@@ -104,9 +105,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(true)
         return null
       }
-    } catch (err: any) {
-      const msg = err?.response?.data?.error || err.message || "Error al iniciar sesión"
-      return msg
+    } catch (err: unknown) {
+      return apiErrorMessage(err, (err instanceof Error && err.message) || "Error al iniciar sesión")
     }
 
     return "Error inesperado"
@@ -138,9 +138,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setQrCode(null)
         return null
       }
-    } catch (err: any) {
-      const msg = err?.response?.data?.error || "Código inválido o expirado"
-      return msg
+    } catch (err: unknown) {
+      return apiErrorMessage(err, "Código inválido o expirado")
     }
 
     return "Error inesperado"
