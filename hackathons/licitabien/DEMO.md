@@ -4,9 +4,9 @@
 
 ## 1. Dónde se muestra
 
-En la sección **Hackathones** del portafolio (entrada `licitabien` en `hackathons` de `src/lib/data.ts`, textos `HACK_LICITABIEN_*`). Ya **no** está en Proyectos.
+En la sección **Hackathons** del portafolio (entrada `licitabien` en `hackathons` de `src/lib/data.ts`, textos `HACK_LICITABIEN_*`). Ya **no** está en Proyectos.
 
-La tarjeta enlaza a la demo desplegada en Vercel (`PROJ_LICITABIEN_DEMO`) y al código en `hackhaton/hackathon-licitabien`.
+La tarjeta enlaza a la demo desplegada en Vercel (`PROJ_LICITABIEN_DEMO`) y al código en `hackathons/licitabien`.
 
 ## 2. Estado actual
 
@@ -19,7 +19,7 @@ La tarjeta enlaza a la demo desplegada en Vercel (`PROJ_LICITABIEN_DEMO`) y al c
 La demo **en vivo** depende de testnet, de una wallet y del backend en Render. Si alguno se cae, la tarjeta muestra un enlace roto. Opciones, en orden de preferencia:
 
 1. **Mantener el enlace externo** y comprobar cada mes que responde. Es lo más barato.
-2. **Demo estática "modo recorrido"** en `/projects/demos/hackathon-licitabien/`:
+2. **Demo estática "modo recorrido"** en `/projects/demos/licitabien/`:
    - Build de `frontend/` con `output: "export"` y `basePath`.
    - Wallet simulada: dirección fija, sin firma.
    - Contrato simulado: commit/reveal en el store, con hashes calculados en el cliente.

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Publica el build estático de una demo dentro del portafolio.
 // Uso: node scripts/publish-demo.mjs <id>
-// Busca la carpeta <id> en demos/ o en hackhaton/ y copia
+// Busca la carpeta <id> en demos/ o en hackathons/ y copia
 // <carpeta>/<id>/out  →  public/projects/demos/<id>  (reemplaza el contenido anterior).
 
 import { existsSync, rmSync, cpSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SOURCE_DIRS = ["demos", "hackhaton"];
+const SOURCE_DIRS = ["demos", "hackathons"];
 
 const id = process.argv[2];
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
