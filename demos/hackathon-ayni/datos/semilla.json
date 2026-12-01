@@ -1,0 +1,49 @@
+{
+  "negocios_oficios": [
+    {"id": "neg_01", "nombre": "Bodega Don Lucho", "rubro": "Abarrotes / Frutas", "geo": {"lat": -12.1128, "lng": -77.0215}, "horario": "7am-12am", "whatsapp": "985893049", "nRecomendaciones": 18, "resumenIA": "Atiende hasta medianoche, siempre tiene stock de primera necesidad.", "insignias": ["Recomendado", "Solidario"]},
+    {"id": "neg_02", "nombre": "Panadería La Espiga de Oro", "rubro": "Panadería / Pastelería", "geo": {"lat": -12.114, "lng": -77.023}, "horario": "6am-9pm", "whatsapp": "985893049", "nRecomendaciones": 24, "resumenIA": "El pan francés sale caliente a las 6 p.m. Excelente atención.", "insignias": ["Recomendado"]},
+    {"id": "neg_03", "nombre": "Ferretería El Martillo de Oro", "rubro": "Ferretería / Pintura", "geo": {"lat": -12.1115, "lng": -77.024}, "horario": "8am-7pm", "whatsapp": "985893049", "nRecomendaciones": 15, "resumenIA": "Tienen de todo y Don Jorge te asesora gratis sobre instalaciones.", "insignias": ["Recomendado"]},
+    {"id": "neg_04", "nombre": "Gasfitería y Electricidad Don Carlos", "rubro": "Técnico / Oficio", "geo": {"lat": -12.115, "lng": -77.021}, "horario": "Lun-Sáb 8am-6pm", "whatsapp": "985893049", "nRecomendaciones": 31, "resumenIA": "Llega puntual, cobra lo justo y da garantía de su trabajo.", "insignias": ["Recomendado", "Solidario"]},
+    {"id": "neg_05", "nombre": "Taller de Costura Doña Rosa", "rubro": "Costura / Enmiendas", "geo": {"lat": -12.112, "lng": -77.025}, "horario": "9am-7pm", "whatsapp": "985893049", "nRecomendaciones": 12, "resumenIA": "Arregla cierres al instante y realiza acabados impecables.", "insignias": []},
+    {"id": "neg_06", "nombre": "Menú El Sabor Norteño", "rubro": "Restaurante / Menú", "geo": {"lat": -12.1145, "lng": -77.0205}, "horario": "12pm-4pm", "whatsapp": "985893049", "nRecomendaciones": 29, "resumenIA": "Seco de cabrito buenazo, menú variado a S/ 13.", "insignias": ["Recomendado"]},
+    {"id": "neg_07", "nombre": "Bazar y Novedades Lucianita", "rubro": "Regalos / Útiles", "geo": {"lat": -12.113, "lng": -77.0235}, "horario": "8am-8pm", "whatsapp": "985893049", "nRecomendaciones": 9, "resumenIA": "Fotocopias rápidas, impresiones y empacado de regalos.", "insignias": []},
+    {"id": "neg_08", "nombre": "Lavandería Burbujas Surquillo", "rubro": "Lavandería", "geo": {"lat": -12.116, "lng": -77.022}, "horario": "8am-8pm", "whatsapp": "985893049", "nRecomendaciones": 14, "resumenIA": "Dejan la ropa oliendo a fresco y cuidan las prendas delicadas.", "insignias": []},
+    {"id": "neg_09", "nombre": "Pollería El Dorado", "rubro": "Pollería", "geo": {"lat": -12.111, "lng": -77.0218}, "horario": "5pm-11pm", "whatsapp": "985893049", "nRecomendaciones": 42, "resumenIA": "Las mejores papas amarillas fritas y crema de ají del barrio.", "insignias": ["Recomendado"]},
+    {"id": "neg_10", "nombre": "Veterinaria Pet Care Surquillo", "rubro": "Veterinaria / Grooming", "geo": {"lat": -12.1155, "lng": -77.0245}, "horario": "9am-8pm", "whatsapp": "985893049", "nRecomendaciones": 20, "resumenIA": "Trato muy cariñoso con las mascotas y atención médica confiable.", "insignias": ["Recomendado"]},
+    {"id": "neg_11", "nombre": "Taller Mecánico El Rayo", "rubro": "Mecánica / Llantas", "geo": {"lat": -12.1105, "lng": -77.023}, "horario": "Lun-Sáb 8am-6pm", "whatsapp": "985893049", "nRecomendaciones": 8, "resumenIA": "Honestos con los repuestos, te muestran las piezas cambiadas.", "insignias": []},
+    {"id": "neg_12", "nombre": "Verdulería Doña Juana", "rubro": "Frutas y Verduras", "geo": {"lat": -12.1138, "lng": -77.0212}, "horario": "6am-2pm", "whatsapp": "985893049", "nRecomendaciones": 27, "resumenIA": "Productos ultra frescos traídos a diario del Mercado Mayorista.", "insignias": ["Recomendado"]},
+    {"id": "neg_13", "nombre": "Peluquería & Barbería Glamour", "rubro": "Estética", "geo": {"lat": -12.1125, "lng": -77.0255}, "horario": "10am-9pm", "whatsapp": "985893049", "nRecomendaciones": 16, "resumenIA": "Cortes modernos, excelente ambiente y buena atención.", "insignias": ["Recomendado"]},
+    {"id": "neg_14", "nombre": "Farmacia San Juan", "rubro": "Salud / Farmacia", "geo": {"lat": -12.1142, "lng": -77.0248}, "horario": "7am-11pm", "whatsapp": "985893049", "nRecomendaciones": 19, "resumenIA": "Amplio surtido de genéricos económicos y atención empática.", "insignias": ["Recomendado", "Solidario"]},
+    {"id": "neg_15", "nombre": "Zapatería Don Pepe", "rubro": "Reparación de Calzado", "geo": {"lat": -12.1165, "lng": -77.0215}, "horario": "9am-6pm", "whatsapp": "985893049", "nRecomendaciones": 11, "resumenIA": "Revive calzado antiguo con costuras y suelas de alta resistencia.", "insignias": []}
+  ],
+  "publicaciones": [
+    {"id": "pub_01", "tipo": "OFREZCO", "categoria": "Oficios", "texto": "Arreglo lavadoras y refrigeradoras a domicilio", "geo": {"lat": -12.1122, "lng": -77.0229}, "autorId": "vec_03", "autorNombre": "Carlos M.", "estado": "activa", "autorWhatsapp": "985893049"},
+    {"id": "pub_02", "tipo": "NECESITO", "categoria": "Hogar", "texto": "Necesito prestado un taladro por 1 hora", "geo": {"lat": -12.1149, "lng": -77.0229}, "autorId": "vec_02", "autorNombre": "María G.", "estado": "activa", "autorWhatsapp": "985893049"},
+    {"id": "pub_03", "tipo": "RECOMIENDO", "categoria": "Alimentos", "texto": "El menú de El Sabor Norteño está buenazo, S/ 13", "geo": {"lat": -12.1149, "lng": -77.0202}, "autorId": "vec_06", "autorNombre": "Elena S.", "estado": "activa", "autorWhatsapp": "985893049"},
+    {"id": "pub_04", "tipo": "OFREZCO", "categoria": "Educacion", "texto": "Doy clases de matemática a escolares, la primera es gratis", "geo": {"lat": -12.1149, "lng": -77.0229}, "autorId": "vec_08", "autorNombre": "Sofía B.", "estado": "activa", "autorWhatsapp": "985893049"},
+    {"id": "pub_05", "tipo": "NECESITO", "categoria": "Mascotas", "texto": "Busco quién pasee a mi perro en las mañanas", "geo": {"lat": -12.1149, "lng": -77.0229}, "autorId": "vec_09", "autorNombre": "Jorge H.", "estado": "activa", "autorWhatsapp": "985893049"},
+    {"id": "pub_06", "tipo": "RECOMIENDO", "categoria": "Oficios", "texto": "Don Carlos me arregló la fuga en 20 minutos, muy honesto", "geo": {"lat": -12.1149, "lng": -77.0202}, "autorId": "vec_04", "autorNombre": "Ana T.", "estado": "activa", "autorWhatsapp": "985893049"}
+  ],
+  "recompensas": [
+    {"id": "rec_01", "negocioId": "neg_02", "negocioNombre": "Panadería La Espiga de Oro", "titulo": "1 pan francés gratis con tu compra", "costoPuntos": 10, "stock": 20, "vigencia": "2026-12-31"},
+    {"id": "rec_02", "negocioId": "neg_01", "negocioNombre": "Bodega Don Lucho", "titulo": "10% de descuento en tu compra", "costoPuntos": 20, "stock": 10, "vigencia": "2026-12-31"},
+    {"id": "rec_03", "negocioId": "neg_09", "negocioNombre": "Pollería El Dorado", "titulo": "Porción de papas fritas gratis", "costoPuntos": 25, "stock": 10, "vigencia": "2026-12-31"},
+    {"id": "rec_04", "negocioId": "neg_04", "negocioNombre": "Gasfitería y Electricidad Don Carlos", "titulo": "Revisión de fuga gratis", "costoPuntos": 30, "stock": 5, "vigencia": "2026-12-31"}
+  ],
+  "avisos_minka": [
+    {"id": "aviso_01", "autorRol": "moderador", "texto": "Municipalidad: punto de acopio de agua en el Mercado N° 1 desde las 3 pm", "zona": "Surquillo"},
+    {"id": "aviso_02", "autorRol": "moderador", "texto": "Serenazgo: Av. Villarán cuadra 3 cerrada por un poste caído", "zona": "Surquillo"},
+    {"id": "aviso_03", "autorRol": "moderador", "texto": "Posta del barrio atendiendo heridos leves hasta las 10 pm", "zona": "Surquillo"}
+  ],
+  "necesidades": [
+    {"id": "nec_01", "autorId": "vec_02", "autorNombre": "María G.", "whatsapp": "985893049", "tipo": "agua", "urgencia": 3, "estado": "abierta", "asignadoA": null, "geo": {"lat": -12.1149, "lng": -77.0229}},
+    {"id": "nec_02", "autorId": "vec_07", "autorNombre": "Pedro F.", "whatsapp": "985893049", "tipo": "medicina", "urgencia": 2, "estado": "abierta", "asignadoA": null, "geo": {"lat": -12.1122, "lng": -77.0256}},
+    {"id": "nec_03", "autorId": "vec_10", "autorNombre": "Lucía C.", "whatsapp": "985893049", "tipo": "albergue", "urgencia": 1, "estado": "abierta", "asignadoA": null, "geo": {"lat": -12.1122, "lng": -77.0229}}
+  ],
+  "recursos": [
+    {"id": "recu_01", "autorId": "vec_05", "autorNombre": "Luis R.", "whatsapp": "985893049", "tipo": "botiquin", "disponible": true, "asignadoA": null, "geo": {"lat": -12.1122, "lng": -77.0229}},
+    {"id": "recu_02", "autorId": "vec_01", "autorNombre": "Juan P.", "whatsapp": "985893049", "tipo": "agua", "disponible": true, "asignadoA": null, "geo": {"lat": -12.1122, "lng": -77.0229}},
+    {"id": "recu_03", "autorId": "vec_08", "autorNombre": "Sofía B.", "whatsapp": "985893049", "tipo": "enfermera", "disponible": true, "asignadoA": null, "geo": {"lat": -12.1149, "lng": -77.0229}},
+    {"id": "recu_04", "autorId": "vec_06", "autorNombre": "Elena S.", "whatsapp": "985893049", "tipo": "vehiculo", "disponible": true, "asignadoA": null, "geo": {"lat": -12.1149, "lng": -77.0202}}
+  ]
+}
