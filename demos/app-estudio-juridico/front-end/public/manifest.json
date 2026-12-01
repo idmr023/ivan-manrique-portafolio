@@ -1,0 +1,15 @@
+{
+  "short_name": "DM Abogado",
+  "name": "Daniel Roger Manrique Alvarado — Abogado",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0A192F",
+  "background_color": "#0A192F"
+}
