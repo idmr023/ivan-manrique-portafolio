@@ -1,5 +1,7 @@
 # PWS Peliquería — Centro de Estética Yvette
 
+> **Ubicación:** esta app vive dentro del portafolio en `demos/cosmetologia-yvette`. Las reglas comunes de demos están en `../../AGENTS.md`, y el trabajo pendiente para publicarla como demo estática está en [`DEMO.md`](DEMO.md). En la demo pública **no** se usan los nombres, teléfonos ni el RUC reales de la sección "Negocio".
+
 ## Documentación
 Antes de modificar cualquier código, leer los docs relevantes en `docs/`:
 - `docs/ARCHITECTURE.md` — estructura general, stack, principios

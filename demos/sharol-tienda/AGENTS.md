@@ -6,6 +6,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Sharol Tienda — Conventions for Agents
 
+> **Ubicación:** esta app vive dentro del portafolio en `demos/sharol-tienda`. Las reglas comunes de demos están en `../../AGENTS.md`, y el trabajo pendiente para publicarla como demo estática está en [`DEMO.md`](DEMO.md).
+
 Tienda de joyas de **Sharol**. Next.js 16 (App Router) + React 19 + Prisma 6 + SQLite + Tailwind CSS 4 + Framer Motion + GSAP.
 
 ## Architecture

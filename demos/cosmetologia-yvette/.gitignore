@@ -12,3 +12,6 @@ e2e/storage/
 playwright-report/
 test-results/
 backend/GOOGLE_CLIENT_SECRET.json
+
+# build output del backend
+backend/dist/

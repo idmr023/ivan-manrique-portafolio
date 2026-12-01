@@ -1,4 +1,13 @@
+# dependencias
 node_modules/
-package.json
+
+# builds
+front-end/build/
+dist/
+
+# secretos: nunca versionar
+.env
+.env.*
+!.env.example
 back-end/config/serviceAccountKey.json
-back-end/.env
+*serviceAccount*.json
