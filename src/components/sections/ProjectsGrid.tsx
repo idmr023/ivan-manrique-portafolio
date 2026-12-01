@@ -10,7 +10,7 @@ interface ProjectsGridProps {
   langPrefix: string;
 }
 
-const GRID_IDS = ['licitabien', 'app-pasos', 'commercial-bi', 'cx-metrics'];
+const GRID_IDS = ['ollas-comunes', 'app-pasos', 'commercial-bi', 'cx-metrics'];
 
 export default function ProjectsGrid({ i18n, projects, langPrefix }: ProjectsGridProps) {
   const gridProjects = projects.filter((p) => GRID_IDS.includes(p.id));

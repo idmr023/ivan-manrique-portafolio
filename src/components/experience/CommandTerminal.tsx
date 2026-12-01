@@ -22,7 +22,7 @@ interface CommandTerminalProps {
   sections: { id: string; label: string }[];
 }
 
-const SECTION_CMDS = ['hero', 'about', 'education', 'experience', 'skills', 'projects', 'contact'];
+const SECTION_CMDS = ['hero', 'about', 'education', 'experience', 'skills', 'projects', 'hackathons', 'contact'];
 
 export default function CommandTerminal({ ui, i18n, locale, projects, sections }: CommandTerminalProps) {
   const [open, setOpen] = useState(false);

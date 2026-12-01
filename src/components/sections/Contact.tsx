@@ -44,7 +44,7 @@ export default function Contact({ i18n, ui }: ContactProps) {
   };
 
   return (
-    <SectionContainer sectionNumber="06" title={ui.finish} id="contact" bare>
+    <SectionContainer sectionNumber="07" title={ui.finish} id="contact" bare>
       <div className="relative cyber-frame overflow-hidden bg-[#05050a]/75">
         {/* checkered finish banner */}
         <div className="h-6 finish-checker" aria-hidden="true" />

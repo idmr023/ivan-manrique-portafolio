@@ -40,6 +40,27 @@ export interface ExperienceItem {
   demo?: string;
 }
 
+export interface HackathonItem {
+  id: string;
+  /** Nombre del evento (p. ej. "ETH Lima Hackathon 2026"). */
+  event: string;
+  /** Fecha y duración (p. ej. "Ago 2026 · 72 h"). */
+  date: string;
+  project: string;
+  desc: string;
+  /** Qué hice yo dentro del equipo. */
+  role: string;
+  /** Tamaño y organización del equipo. */
+  team: string;
+  bullets: string[];
+  techs: string[];
+  image?: string;
+  /** Demo en vivo (externa o /projects/demos/<id>/index.html). */
+  demo?: string;
+  /** Código fuente (carpeta en demos/ de este repo). */
+  repo?: string;
+}
+
 export interface Cert {
   title: string;
   desc: string;
@@ -151,18 +172,6 @@ export function getPortfolioData(i18n: Record<string, string>) {
       featured: false,
     },
     {
-      id: 'licitabien',
-      title: i18n.PROJ_LICITABIEN_TITLE,
-      problem: i18n.PROJ_LICITABIEN_PROBLEM,
-      desc: i18n.PROJ_LICITABIEN_DESC,
-      result: i18n.PROJ_LICITABIEN_RESULT,
-      techs: i18n.PROJ_LICITABIEN_TECHS,
-      image: i18n.PROJ_LICITABIEN_IMAGE,
-      demo: i18n.PROJ_LICITABIEN_DEMO,
-      repo: i18n.PROJ_LICITABIEN_REPO,
-      featured: true,
-    },
-    {
       id: 'app-pasos',
       title: i18n.PROJ_APP_PASOS_TITLE,
       problem: i18n.PROJ_APP_PASOS_PROBLEM,
@@ -202,6 +211,37 @@ export function getPortfolioData(i18n: Record<string, string>) {
     },
   ];
 
+  const REPO_TREE = 'https://github.com/idmr023/ivan-manrique-portafolio/tree/main/demos';
+
+  const hackathons: HackathonItem[] = [
+    {
+      id: 'ayni',
+      event: i18n.HACK_AYNI_EVENT,
+      date: i18n.HACK_AYNI_DATE,
+      project: i18n.HACK_AYNI_PROJECT,
+      desc: i18n.HACK_AYNI_DESC,
+      role: i18n.HACK_AYNI_ROLE,
+      team: i18n.HACK_AYNI_TEAM,
+      bullets: i18n.HACK_AYNI_BULLETS.split(' | '),
+      techs: i18n.HACK_AYNI_TECHS.split(' | '),
+      repo: `${REPO_TREE}/hackathon-ayni`,
+    },
+    {
+      id: 'licitabien',
+      event: i18n.HACK_LICITABIEN_EVENT,
+      date: i18n.HACK_LICITABIEN_DATE,
+      project: i18n.HACK_LICITABIEN_PROJECT,
+      desc: i18n.HACK_LICITABIEN_DESC,
+      role: i18n.HACK_LICITABIEN_ROLE,
+      team: i18n.HACK_LICITABIEN_TEAM,
+      bullets: i18n.HACK_LICITABIEN_BULLETS.split(' | '),
+      techs: i18n.HACK_LICITABIEN_TECHS.split(' | '),
+      image: i18n.PROJ_LICITABIEN_IMAGE,
+      demo: i18n.PROJ_LICITABIEN_DEMO,
+      repo: `${REPO_TREE}/hackathon-licitabien`,
+    },
+  ];
+
   const certs: Cert[] = [
     { title: i18n.CERT_IBM_TITLE, desc: i18n.CERT_IBM_DESC },
     { title: i18n.CERT_GOOGLE_TITLE, desc: i18n.CERT_GOOGLE_DESC },
@@ -215,9 +255,10 @@ export function getPortfolioData(i18n: Record<string, string>) {
     { id: 'education', label: i18n.NAV_EDUCATION },
     { id: 'experience', label: i18n.NAV_EXPERIENCE },
     { id: 'projects', label: i18n.PROJECTS_TITLE },
+    { id: 'hackathons', label: i18n.NAV_HACKATHONS },
     { id: 'skills', label: i18n.NAV_SKILLS_MAP },
     { id: 'contact', label: i18n.NAV_CONTACT },
   ];
 
-  return { techNodes, skills, projects, experience, certs, dockItems };
+  return { techNodes, skills, projects, experience, hackathons, certs, dockItems };
 }

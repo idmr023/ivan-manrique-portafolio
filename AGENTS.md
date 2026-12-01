@@ -30,7 +30,10 @@ Contiene el sitio del portafolio (raíz) y el código fuente de cada demo (`demo
 │   ├── ollas-demo/             Next 14 · solo frontend
 │   ├── sharol-tienda/          Next 16 + Prisma         → ver DEMO.md
 │   ├── cosmetologia-yvette/    Next 14 + Express + Drizzle → ver DEMO.md
-│   └── app-estudio-juridico/   React (CRA) + Express + Firebase → ver DEMO.md
+│   ├── app-estudio-juridico/   React (CRA) + Express + Firebase → ver DEMO.md
+│   ├── proyecto-saas/          React 19 + Vite + Express + Prisma + Docker → ver DEMO.md
+│   ├── hackathon-ayni/         Vite PWA + Firebase + Gemini (Hackathon UTP × El Comercio 2026)
+│   └── hackathon-licitabien/   Solidity/Foundry + NestJS + Next 16 (ETH Lima 2026)
 ├── scripts/publish-demo.mjs    Copia demos/<id>/out → public/projects/demos/<id>
 └── docs/                       CV (pdf/docx)
 ```
@@ -85,13 +88,15 @@ npm run build                            # el portafolio debe seguir compilando
 
 Después, enlazar la demo en `src/lib/data.ts` según su origen:
 - **Trabajo para una empresa o cliente que figura en Experiencia** (Ripnel, Yvette, GreenLine…): campo `demo` del `ExperienceItem` correspondiente. Se muestra como "Demo:" en la terminal de Experiencia. **No** se duplica en Proyectos.
-- **Proyecto personal, académico o de hackathon:** entrada en `projects` (`demo: '/projects/demos/<id>/index.html'`), su categoría en `src/components/sections/Projects.tsx` y, si aplica, `GRID_IDS` en `ProjectsGrid.tsx`.
+- **Hackathon:** entrada en `hackathons` de `src/lib/data.ts` (evento, fecha, rol, equipo, logros y stack), con textos `HACK_<ID>_*` en los tres idiomas. Se muestra en la sección **Hackathones** (`src/components/sections/Hackathons.tsx`, CP.06). La carpeta de la demo lleva el prefijo `hackathon-`. **No** se duplica en Proyectos.
+- **Proyecto personal o académico:** entrada en `projects` (`demo: '/projects/demos/<id>/index.html'`), su categoría en `src/components/sections/Projects.tsx` y, si aplica, `GRID_IDS` en `ProjectsGrid.tsx`.
 
 En ambos casos, actualizar los textos en `src/i18n/{es,en,pt}.json` si usan claves i18n, y `src/lib/projects-tracker.ts`.
 
 ## 4. Reglas de seguridad
 
 - **Nunca** versionar `.env`, `.env.local` ni `serviceAccount*.json` (ya están en `.gitignore`). Usar `.env.example` con valores vacíos.
+- `demos/proyecto-saas`, `demos/hackathon-ayni` y `demos/hackathon-licitabien` se importaron con historial completo. Se revisó que no hubiera secretos: solo existen `.env.example`. En `hackathon-licitabien` nunca se versiona `PRIVATE_KEY`.
 - `demos/app-estudio-juridico` se importó con su historial **reescrito** para quitar un `.env` con claves. **No hacer `git subtree pull` desde el repo original de esa demo**: volvería a traer el secreto. Desde ahora, `demos/` es la fuente de verdad de las tres demos importadas.
 - La API key web de Firebase en `app-estudio-juridico` es pública por diseño. Igual debe estar restringida por dominio en Google Cloud y protegida con reglas de Firestore. En modo demo no se usa Firebase.
 

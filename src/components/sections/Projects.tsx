@@ -14,7 +14,7 @@ interface ProjectsProps {
   standalone?: boolean;
 }
 
-type CategoryKey = 'all' | 'dataAnalysis' | 'businessManagement' | 'web3' | 'apps';
+type CategoryKey = 'all' | 'dataAnalysis' | 'businessManagement' | 'apps';
 
 interface CategoryConfig {
   label: string;
@@ -32,11 +32,6 @@ const projectCategories: Record<string, CategoryConfig> = {
     label: '(Sistemas de Gestión Comercial)',
     color: '#f59e0b',
     ids: ['ollas-comunes', 'gestionalo'],
-  },
-  web3: {
-    label: '(Web3 & Hackathons)',
-    color: '#a78bfa',
-    ids: ['licitabien'],
   },
   apps: {
     label: '(Aplicaciones Móviles)',
