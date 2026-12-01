@@ -113,6 +113,21 @@ export default function Experience({ i18n, experience }: ExperienceProps) {
                   </a>
                 </div>
               )}
+              {exp.demo && (
+                <div className="text-xs mt-1">
+                  <span className="text-slate-500">Demo: </span>
+                  <a
+                    href={exp.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="DEMO"
+                    className="inline-flex items-center gap-1.5 text-sky-300 underline underline-offset-4 decoration-sky-400/40 hover:text-white hover:decoration-white transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" aria-hidden="true" />
+                    {exp.demo.replace(/\/index\.html$/, '/')} ↗
+                  </a>
+                </div>
+              )}
             </motion.div>
           )}
 

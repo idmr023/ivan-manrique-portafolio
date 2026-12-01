@@ -9,6 +9,7 @@ import Education from '@/components/sections/Education';
 import Experience from '@/components/sections/Experience';
 import SkillsSection from '@/components/sections/SkillsSection';
 import ProjectsTrail from '@/components/sections/ProjectsTrail';
+import Hackathons from '@/components/sections/Hackathons';
 import Contact from '@/components/sections/Contact';
 
 export function generateStaticParams() {
@@ -23,7 +24,7 @@ export default async function Page({
   const { locale } = await params;
   const i18n = getI18n(locale as Locale);
   const ui = getUI(locale as Locale);
-  const { techNodes, skills, projects, experience, certs } = getPortfolioData(i18n);
+  const { techNodes, skills, projects, experience, hackathons, certs } = getPortfolioData(i18n);
   const langPrefix = locale === 'es' ? '' : `/${locale}`;
   const projectsHref = `/${locale}/projects`;
 
@@ -34,6 +35,7 @@ export default async function Page({
     { id: 'experience', label: i18n.NAV_EXPERIENCE },
     { id: 'skills', label: i18n.NAV_SKILLS_MAP },
     { id: 'projects', label: i18n.PROJECTS_TITLE },
+    { id: 'hackathons', label: i18n.NAV_HACKATHONS },
     { id: 'contact', label: i18n.NAV_CONTACT },
   ];
 
@@ -54,6 +56,7 @@ export default async function Page({
         <Experience i18n={i18n} experience={experience} />
         <SkillsSection i18n={i18n} skills={skills} techNodes={techNodes} warpLabel={ui.warp} />
         <ProjectsTrail i18n={i18n} ui={ui} projects={projects} viewAllHref={projectsHref} />
+        <Hackathons i18n={i18n} hackathons={hackathons} />
         <Contact i18n={i18n} ui={ui} />
       </main>
 

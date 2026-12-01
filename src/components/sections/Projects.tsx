@@ -14,7 +14,7 @@ interface ProjectsProps {
   standalone?: boolean;
 }
 
-type CategoryKey = 'all' | 'dataAnalysis' | 'portafolios' | 'businessManagement';
+type CategoryKey = 'all' | 'dataAnalysis' | 'businessManagement' | 'apps';
 
 interface CategoryConfig {
   label: string;
@@ -26,22 +26,12 @@ const projectCategories: Record<string, CategoryConfig> = {
   dataAnalysis: {
     label: '(Análisis de Datos)',
     color: '#f472b6',
-    ids: ['commercial-bi', 'cx-metrics', 'social-eda'],
-  },
-  portafolios: {
-    label: '(Portafolios)',
-    color: '#38bdf8',
-    ids: ['cosmetologia-yvette'],
+    ids: ['commercial-bi', 'cx-metrics'],
   },
   businessManagement: {
     label: '(Sistemas de Gestión Comercial)',
     color: '#f59e0b',
-    ids: ['ripnel', 'ollas-comunes', 'gestionalo'],
-  },
-  web3: {
-    label: '(Web3 & Hackathons)',
-    color: '#a78bfa',
-    ids: ['licitabien'],
+    ids: ['ollas-comunes', 'gestionalo'],
   },
   apps: {
     label: '(Aplicaciones Móviles)',

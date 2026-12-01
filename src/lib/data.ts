@@ -36,6 +36,29 @@ export interface ExperienceItem {
   bullets: string[];
   /** Live site of the company/product, shown as a clickable link. */
   url?: string;
+  /** Demo del proyecto alojada en este portafolio (p. ej. /demo/index.html). */
+  demo?: string;
+}
+
+export interface HackathonItem {
+  id: string;
+  /** Nombre del evento (p. ej. "ETH Lima Hackathon 2026"). */
+  event: string;
+  /** Fecha y duración (p. ej. "Ago 2026 · 72 h"). */
+  date: string;
+  project: string;
+  desc: string;
+  /** Qué hice yo dentro del equipo. */
+  role: string;
+  /** Tamaño y organización del equipo. */
+  team: string;
+  bullets: string[];
+  techs: string[];
+  image?: string;
+  /** Demo en vivo (externa o /projects/demos/<id>/index.html). */
+  demo?: string;
+  /** Código fuente (carpeta en demos/ de este repo). */
+  repo?: string;
 }
 
 export interface Cert {
@@ -101,18 +124,6 @@ export function getPortfolioData(i18n: Record<string, string>) {
 
   const projects: Project[] = [
     {
-      id: 'ripnel',
-      title: i18n.PROJ_RIPNEL_TITLE,
-      problem: i18n.PROJ_RIPNEL_PROBLEM,
-      desc: i18n.PROJ_RIPNEL_DESC,
-      result: i18n.PROJ_RIPNEL_RESULT,
-      techs: i18n.PROJ_RIPNEL_TECHS,
-      image: i18n.PROJ_RIPNEL_IMAGE,
-      demo: "/demo/index.html",
-      repo: i18n.PROJ_RIPNEL_REPO,
-      featured: true,
-    },
-    {
       id: 'commercial-bi',
       title: i18n.PROJ_COMMERCIAL_BI_TITLE,
       problem: i18n.PROJ_COMMERCIAL_BI_PROBLEM,
@@ -134,18 +145,6 @@ export function getPortfolioData(i18n: Record<string, string>) {
       image: i18n.PROJ_CX_METRICS_IMAGE,
       demo: i18n.PROJ_CX_METRICS_DEMO,
       repo: i18n.PROJ_CX_METRICS_REPO,
-      featured: false,
-    },
-    {
-      id: 'social-eda',
-      title: i18n.PROJ_SOCIAL_EDA_TITLE,
-      problem: i18n.PROJ_SOCIAL_EDA_PROBLEM,
-      desc: i18n.PROJ_SOCIAL_EDA_DESC,
-      result: i18n.PROJ_SOCIAL_EDA_RESULT,
-      techs: i18n.PROJ_SOCIAL_EDA_TECHS,
-      image: i18n.PROJ_SOCIAL_EDA_IMAGE,
-      demo: i18n.PROJ_SOCIAL_EDA_DEMO,
-      repo: i18n.PROJ_SOCIAL_EDA_REPO,
       featured: false,
     },
     {
@@ -173,30 +172,6 @@ export function getPortfolioData(i18n: Record<string, string>) {
       featured: false,
     },
     {
-      id: 'cosmetologia-yvette',
-      title: 'Centro de Estética Yvette',
-      problem: 'Centro de estética con más de 15 años de experiencia necesitaba una presencia web moderna y un panel administrativo mobile-first para gestionar citas, servicios e inventario.',
-      desc: 'Landing page responsiva con secciones de servicios, información del centro, equipo de especialistas y accesos directos. Panel administrativo mobile-first con tarjetas apiladas, cambio de pestañas interactivo (Dashboard, Citas, Servicios, Inventario) y métricas simuladas. Diseñado para demostraciones rápidas sin backend ni base de datos.',
-      result: 'Landing page profesional + panel administrativo funcional para gestión del centro de estética.',
-      techs: 'HTML5 | CSS3 | JavaScript | Mobile-first Design',
-      image: '/projects/cosmetologia-yvette.png',
-      demo: '/projects/demos/cosmetologia-yvette/index.html',
-      repo: '#',
-      featured: false,
-    },
-    {
-      id: 'licitabien',
-      title: i18n.PROJ_LICITABIEN_TITLE,
-      problem: i18n.PROJ_LICITABIEN_PROBLEM,
-      desc: i18n.PROJ_LICITABIEN_DESC,
-      result: i18n.PROJ_LICITABIEN_RESULT,
-      techs: i18n.PROJ_LICITABIEN_TECHS,
-      image: i18n.PROJ_LICITABIEN_IMAGE,
-      demo: i18n.PROJ_LICITABIEN_DEMO,
-      repo: i18n.PROJ_LICITABIEN_REPO,
-      featured: true,
-    },
-    {
       id: 'app-pasos',
       title: i18n.PROJ_APP_PASOS_TITLE,
       problem: i18n.PROJ_APP_PASOS_PROBLEM,
@@ -220,6 +195,7 @@ export function getPortfolioData(i18n: Record<string, string>) {
     {
       role: i18n.EXP_RIPNEL_ROLE,
       period: i18n.EXP_RIPNEL_PERIOD,
+      demo: '/demo/index.html',
       bullets: [i18n.EXP_RIPNEL_1, i18n.EXP_RIPNEL_2, i18n.EXP_RIPNEL_3],
     },
     {
@@ -230,7 +206,39 @@ export function getPortfolioData(i18n: Record<string, string>) {
     {
       role: i18n.EXP_YVETTE_ROLE,
       period: i18n.EXP_YVETTE_PERIOD,
+      demo: '/projects/demos/cosmetologia-yvette/index.html',
       bullets: [i18n.EXP_YVETTE_1, i18n.EXP_YVETTE_2, i18n.EXP_YVETTE_3],
+    },
+  ];
+
+  const REPO_TREE = 'https://github.com/idmr023/ivan-manrique-portafolio/tree/main';
+
+  const hackathons: HackathonItem[] = [
+    {
+      id: 'ayni',
+      event: i18n.HACK_AYNI_EVENT,
+      date: i18n.HACK_AYNI_DATE,
+      project: i18n.HACK_AYNI_PROJECT,
+      desc: i18n.HACK_AYNI_DESC,
+      role: i18n.HACK_AYNI_ROLE,
+      team: i18n.HACK_AYNI_TEAM,
+      bullets: i18n.HACK_AYNI_BULLETS.split(' | '),
+      techs: i18n.HACK_AYNI_TECHS.split(' | '),
+      repo: `${REPO_TREE}/hackathons/ayni`,
+    },
+    {
+      id: 'licitabien',
+      event: i18n.HACK_LICITABIEN_EVENT,
+      date: i18n.HACK_LICITABIEN_DATE,
+      project: i18n.HACK_LICITABIEN_PROJECT,
+      desc: i18n.HACK_LICITABIEN_DESC,
+      role: i18n.HACK_LICITABIEN_ROLE,
+      team: i18n.HACK_LICITABIEN_TEAM,
+      bullets: i18n.HACK_LICITABIEN_BULLETS.split(' | '),
+      techs: i18n.HACK_LICITABIEN_TECHS.split(' | '),
+      image: i18n.PROJ_LICITABIEN_IMAGE,
+      demo: i18n.PROJ_LICITABIEN_DEMO,
+      repo: `${REPO_TREE}/hackathons/licitabien`,
     },
   ];
 
@@ -247,9 +255,10 @@ export function getPortfolioData(i18n: Record<string, string>) {
     { id: 'education', label: i18n.NAV_EDUCATION },
     { id: 'experience', label: i18n.NAV_EXPERIENCE },
     { id: 'projects', label: i18n.PROJECTS_TITLE },
+    { id: 'hackathons', label: i18n.NAV_HACKATHONS },
     { id: 'skills', label: i18n.NAV_SKILLS_MAP },
     { id: 'contact', label: i18n.NAV_CONTACT },
   ];
 
-  return { techNodes, skills, projects, experience, certs, dockItems };
+  return { techNodes, skills, projects, experience, hackathons, certs, dockItems };
 }

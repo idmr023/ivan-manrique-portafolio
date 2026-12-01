@@ -27,3 +27,7 @@ pnpm-debug.log*
 
 # editor
 .vscode
+
+# Demos de clientes: nunca versionar entornos reales
+.env*
+!.env.example
