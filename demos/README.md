@@ -10,7 +10,7 @@ Cada carpeta es un proyecto independiente. Las convenciones comunes (URL, modo d
 | `cosmetologia-yvette` | Centro de Estética Yvette | Next 14 + Express + Drizzle/Neon + Telegram/Gemini | 🟡 Importada, falta modo demo | `/projects/demos/cosmetologia-yvette/` *(hoy: maqueta HTML antigua)* | [`cosmetologia-yvette/DEMO.md`](cosmetologia-yvette/DEMO.md) |
 | `app-estudio-juridico` | Portal de estudio jurídico | React (CRA) + Express + Firebase | 🔴 Importada, código incompleto | — | [`app-estudio-juridico/DEMO.md`](app-estudio-juridico/DEMO.md) |
 | `proyecto-saas` | SaaS Orchestrator (sistemas para MYPES) | React 19 + Vite + Express + Prisma + Docker | 🟡 Importada, falta modo demo | — | [`proyecto-saas/DEMO.md`](proyecto-saas/DEMO.md) |
-| `../hackathons/ayni` | Ayni, Hackathon UTP × El Comercio 2026 | React 19 + Vite PWA + Firebase + Gemini | 🟡 Importada, falta modo demo | — *(sección Hackathons, solo código)* | [`DEMO.md`](../hackathons/ayni/DEMO.md) |
+| `../hackathons/ayni` | Ayni, Hackathon UTP × El Comercio 2026 | React 19 + Vite PWA + Firebase + Gemini | ✅ Publicada (28 dic 2026) | `/projects/demos/ayni/` *(sección Hackathons)* | [`DEMO.md`](../hackathons/ayni/DEMO.md) |
 | `../hackathons/licitabien` | LicitaBien, ETH Lima Hackathon 2026 | Solidity/Foundry + NestJS + Next 16 + Wagmi | ✅ Demo externa en Vercel | Enlace externo *(sección Hackathons)* | [`DEMO.md`](../hackathons/licitabien/DEMO.md) |
 
 Estados: ✅ publicada · 🟡 funciona con backend, falta convertirla a demo estática · 🔴 requiere reparar código antes de convertirla.
@@ -26,7 +26,7 @@ Estados: ✅ publicada · 🟡 funciona con backend, falta convertirla a demo es
 2. **`cosmetologia-yvette`**: la más completa (3 roles, ~40 pantallas). Reemplaza la maqueta HTML que hoy está publicada.
 3. **`app-estudio-juridico`**: requiere reparar y migrar a Vite antes de convertirla.
 4. **`proyecto-saas`**: Vite + un solo cliente HTTP. El trabajo fuerte es simular el orquestador de Docker.
-5. **`hackathons/ayni`**: opcional. La tarjeta ya funciona solo con el enlace al código.
+5. ~~**`hackathons/ayni`**~~: hecha. Es la referencia para las demos con Vite.
 
 ## Origen
 

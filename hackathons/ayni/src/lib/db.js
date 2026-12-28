@@ -8,11 +8,13 @@ import {
 import { db, FIREBASE_ACTIVO } from './firebase'
 import { geohash, rangosGeohash, distanciaKm } from './geo'
 import { sha256 } from './hash'
+import { DEMO, asset } from '../demo/modo'
+import * as demo from '../demo/store'
 
 export const MODO_DEMO_LOCAL = !FIREBASE_ACTIVO
 
 // ---------- almacen local (solo demo) ----------
-const KEY = 'ayni_local_db'
+const KEY = DEMO ? demo.CLAVE : 'ayni_local_db' // demo del portafolio: "demo:ayni:v1" (src/demo/store.js)
 const KEY_VERSION = 'ayni_local_semilla_version'
 function leerLocal() {
   try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} }
@@ -119,8 +121,9 @@ export async function listar(col, filtros = {}, max = 100) {
  *  Si la semilla cambia, reemplaza solo lo sembrado y conserva lo que publico el usuario. */
 export async function inicializarDemoLocal() {
   if (!MODO_DEMO_LOCAL) return
+  if (DEMO) return demo.sembrar() // demo del portafolio: datos ficticios empaquetados (src/demo/seed.js), sin red
   try {
-    const texto = await (await fetch('/semilla.json')).text()
+    const texto = await (await fetch(asset('semilla.json'))).text()
     const version = await sha256(texto)
     if (localStorage.getItem(KEY_VERSION) === version) return
     const semilla = JSON.parse(texto)

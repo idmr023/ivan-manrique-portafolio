@@ -3,6 +3,7 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore'
+import { DEMO } from '../demo/modo'
 
 const cfg = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -11,7 +12,8 @@ const cfg = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-export const FIREBASE_ACTIVO = Boolean(cfg.apiKey && cfg.projectId)
+// La demo del portafolio nunca usa Firebase, aunque haya un .env
+export const FIREBASE_ACTIVO = !DEMO && Boolean(cfg.apiKey && cfg.projectId)
 
 let app = null
 let auth = null

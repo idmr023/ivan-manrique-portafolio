@@ -7,6 +7,7 @@ import {
   Scissors, Pill, Footprints, Store, HandHelping, Megaphone, Star, CircleCheck, Siren, HeartHandshake, Droplets,
   House, LifeBuoy, CircleHelp, Stethoscope, BriefcaseMedical, Zap, Warehouse,
 } from 'lucide-react'
+import { asset } from '../demo/modo'
 
 // Rubro o nombre del negocio -> icono. Si no calza, tienda.
 const RUBROS = [
@@ -37,7 +38,7 @@ export const svg = (Icono, props = {}) =>
 export function Logo({ size = 36, fondo = 'var(--marfil)', className }) {
   return (
     <span className={'logo-app' + (className ? ' ' + className : '')} style={{ width: size, height: size, background: fondo }} aria-hidden="true">
-      <img src="/logo-ayni.png" alt="" width={size} height={size} />
+      <img src={asset('logo-ayni.png')} alt="" width={size} height={size} />
     </span>
   )
 }

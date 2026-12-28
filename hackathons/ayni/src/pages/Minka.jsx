@@ -14,6 +14,7 @@ import { CATEGORIAS_MINKA, parteLocal, resumirZona } from '../lib/ia'
 import { PUNTOS, calcularPuntos, codigo4 } from '../lib/puntos'
 import { ICONO_MINKA, svg } from '../lib/iconos'
 import { haceCuanto, msFecha, miWhatsapp as whatsappVisibleDe } from '../lib/contacto'
+import { DEMO } from '../demo/modo'
 
 // Confirmar en persona: < 200 m entre celulares. Del otro solo tenemos su celda (~300 m), por eso +220 m de margen.
 const DIST_CONFIRMAR_KM = 0.42
@@ -326,6 +327,8 @@ export default function Minka() {
                         <button className="btn" style={{ flex: 'none', width: 'auto' }} disabled={enviando || (codigos[m.key] || '').length !== 4}
                           onClick={() => confirmar(m)}>{t('Confirmar ayuda')}</button>
                       </div>
+                      {/* Demo del portafolio: el otro vecino no existe, asi que se muestra el codigo que el daria en persona */}
+                      {DEMO && <div className="demo-pista">Demo: {m.otro.nombre} te mostraría este código en persona: <b>{codigo4(m.otro.id)}</b></div>}
                     </div>)}
                 {m.rol === 'ofreci' && (conf
                   ? <div style={{ marginTop: 12 }}><Confirmada>{t('{nombre} confirmó tu ayuda: +{p} puntos Ayni', { nombre: conf.recibeNombre, p: conf.puntos || 0 })}</Confirmada></div>

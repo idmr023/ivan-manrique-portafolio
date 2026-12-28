@@ -1,6 +1,7 @@
 // IA: clasifica publicaciones con Gemini y, si falla o no hay internet/clave,
 // usa el clasificador de respaldo por palabras clave. La demo nunca depende de Gemini.
 import { GoogleGenerativeAI } from '@google/generative-ai'
+import { DEMO } from '../demo/modo'
 
 export const CATEGORIAS = ['Oficios', 'Alimentos', 'Salud', 'Hogar', 'Transporte', 'Educacion', 'Mascotas', 'Otro']
 export const CATEGORIAS_MINKA = ['agua', 'medicina', 'albergue', 'rescate', 'comida', 'otro']
@@ -24,7 +25,8 @@ export function clasificarLocal(texto) {
   return 'Otro'
 }
 
-const key = import.meta.env.VITE_GEMINI_API_KEY
+// Demo del portafolio: sin Gemini; responden los respaldos locales (palabras clave y resumen con numeros reales)
+const key = DEMO ? '' : import.meta.env.VITE_GEMINI_API_KEY
 const genAI = key ? new GoogleGenerativeAI(key) : null
 // 2.5-flash-lite ya no esta disponible para claves nuevas (nov 2026)
 const MODELO = 'gemini-3.5-flash-lite'

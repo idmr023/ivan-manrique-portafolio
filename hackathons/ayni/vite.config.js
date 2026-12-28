@@ -1,15 +1,44 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { rmSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 // Celular por tunel HTTPS: npx cloudflared tunnel --url http://localhost:5173 (o :4173 con npm run preview)
 const allowedHosts = ['.trycloudflare.com']
 // /api/* -> mini servidor Node (Didit). Asi el celular solo habla con Vite.
 const proxy = { '/api': 'http://localhost:3001' }
 
+// ---- Demo del portafolio (npm run build:demo / dev:demo = vite --mode demo). Ver DEMO.md.
+// Build 100 % estatico servido por el portafolio en /projects/demos/ayni/: sin PWA ni Service Worker
+// (su alcance podria capturar otras rutas del portafolio), sin Firebase y sin Gemini.
+const BASE_DEMO = '/projects/demos/ayni/'
+const SALIDA_DEMO = 'out'
+// Ninguna clave del .env local puede terminar en el build publico de la demo
+const SIN_CLAVES = Object.fromEntries(
+  ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID', 'VITE_GEMINI_API_KEY']
+    .map((k) => [`import.meta.env.${k}`, '""']),
+)
+// La demo trae sus datos empaquetados (src/demo/seed.js) y no es instalable: estos archivos de public/ sobran
+const SOBRAN_EN_DEMO = ['semilla.json', 'icon.svg', 'icon-512.png', 'icon-maskable-512.png']
+const limpiarDemo = {
+  name: 'ayni-limpiar-demo',
+  closeBundle() { for (const f of SOBRAN_EN_DEMO) rmSync(resolve(SALIDA_DEMO, f), { force: true }) },
+}
+// El SDK de Firebase no se empaqueta en la demo: sus tres modulos apuntan a un reemplazo vacio
+const SIN_FIREBASE = Object.fromEntries(
+  ['firebase/app', 'firebase/auth', 'firebase/firestore'].map((m) => [m, resolve('src/demo/sin-firebase.js')]),
+)
+
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [
+export default defineConfig(({ mode }) => {
+  const demo = mode === 'demo'
+  return {
+  base: demo ? BASE_DEMO : '/',
+  define: { 'import.meta.env.VITE_DEMO_MODE': JSON.stringify(demo ? 'true' : ''), ...(demo ? SIN_CLAVES : {}) },
+  build: demo ? { outDir: SALIDA_DEMO } : {},
+  resolve: demo ? { alias: SIN_FIREBASE } : {},
+  plugins: demo ? [react(), limpiarDemo] : [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -65,4 +94,5 @@ export default defineConfig({
     allowedHosts,
     proxy,
   },
+}
 })

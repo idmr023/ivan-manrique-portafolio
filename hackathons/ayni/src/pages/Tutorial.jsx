@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Map, Plus, Siren } from 'lucide-react'
 import { Logo } from '../lib/iconos'
 import { useEstado } from '../lib/estado'
+import { irInicio } from '../demo/modo'
 
 const PASOS = [
   { Icono: Map, color: '', titulo: 'Tu barrio en un mapa', texto: 'Mira negocios, oficios y vecinos a menos de 1 km. Cada uno dice cuántos vecinos de tu zona lo recomiendan.' },
@@ -14,7 +15,7 @@ export default function Tutorial() {
   const { t } = useEstado()
   const [i, setI] = useState(0)
   const p = PASOS[i]
-  const terminar = () => { localStorage.setItem('ayni_tutorial', '1'); window.location.href = '/' }
+  const terminar = () => { localStorage.setItem('ayni_tutorial', '1'); irInicio() }
   return (
     <div className="tutorial">
       <div className="tutorial-marca">

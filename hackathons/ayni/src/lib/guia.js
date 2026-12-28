@@ -1,8 +1,10 @@
 // Asistente de ayuda: responde como se usa Ayni. Gemini con la guia de la app como contexto;
 // si no hay clave, internet o falla, responde el respaldo local por palabras clave (la demo nunca depende de Gemini).
 import { GoogleGenerativeAI } from '@google/generative-ai'
+import { DEMO } from '../demo/modo'
 
-const key = import.meta.env.VITE_GEMINI_API_KEY
+// Demo del portafolio: sin Gemini; responden los respaldos locales (palabras clave y resumen con numeros reales)
+const key = DEMO ? '' : import.meta.env.VITE_GEMINI_API_KEY
 const genAI = key ? new GoogleGenerativeAI(key) : null
 const MODELO = 'gemini-3.5-flash-lite'
 

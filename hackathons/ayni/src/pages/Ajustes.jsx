@@ -12,6 +12,7 @@ import { MODO_DEMO_LOCAL, listar, obtener, crearSeguro, actualizarSeguro } from 
 import { NEGOCIO_ELIMINADO } from '../lib/negocios'
 import { saldoPuntos } from '../lib/puntos'
 import { IDIOMAS } from '../lib/i18n'
+import { DEMO, irInicio } from '../demo/modo'
 
 
 export default function Ajustes() {
@@ -119,7 +120,7 @@ export default function Ajustes() {
       setAviso(t('Negocio eliminado.'))
     } catch (e) { console.error('Eliminar negocio fallo', e); setAviso(t('No se pudo guardar. Intenta de nuevo.')) }
   }
-  const salir = () => { localStorage.removeItem('ayni_usuario'); setUsuario(null); window.location.href = '/' }
+  const salir = () => { localStorage.removeItem('ayni_usuario'); setUsuario(null); irInicio() }
 
   return (
     <div className="pantalla ancha">
@@ -199,7 +200,7 @@ export default function Ajustes() {
             <button className="btn secundario" style={{ marginTop: 12 }} onClick={() => nav('/publicar', { state: { tipo: 'NEGOCIO', negocioId: 'nuevo' } })}><Store aria-hidden="true" />{misNegocios.length ? t('Registrar otro negocio') : t('Registrar mi negocio')}</button>
             {misNegocios.length > 0 && <p className="nota" style={{ marginTop: 8 }}><span>{t('Quitar del mapa lo oculta y guarda tus datos para volver a ponerlo. Eliminar lo borra para siempre.')}</span></p>}
           </div>
-          {MODO_DEMO_LOCAL && <div className="chip pendiente">Modo demo local: sin Firebase (.env vacío). Los datos viven en este navegador.</div>}
+          {MODO_DEMO_LOCAL && !DEMO && <div className="chip pendiente">Modo demo local: sin Firebase (.env vacío). Los datos viven en este navegador.</div>}
         </div>
 
         <div>
@@ -223,9 +224,10 @@ export default function Ajustes() {
             {idioma !== 'es' && <p className="muted" style={{ marginTop: 10 }}>{t('Las traducciones al quechua son del equipo y faltan validar con un hablante.')}</p>}
           </div>
           <h2 className="titulo-seccion">{t('Ubicación y cuenta')}</h2>
-          <button className="btn secundario" onClick={cambiarDemo}>
+          {/* En la demo del portafolio la ubicacion siempre es Surquillo (ahi estan los datos ficticios) */}
+          {!DEMO && <button className="btn secundario" onClick={cambiarDemo}>
             <LocateFixed aria-hidden="true" />{ubicacionDemo ? t('Usar mi ubicación real') : t('Fijar ubicación en Surquillo (demo)')}
-          </button>
+          </button>}
           <button className="btn peligro" onClick={salir}><LogOut aria-hidden="true" />{t('Cerrar sesión')}</button>
         </div>
       </div>

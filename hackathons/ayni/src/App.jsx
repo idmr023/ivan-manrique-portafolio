@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, NavLink, Navigate, useNavigate } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Routes, Route, NavLink, Navigate, useNavigate } from 'react-router-dom'
 import { Map, Users, Coins, Siren, WifiOff, LogOut } from 'lucide-react'
 import { EstadoProvider, useEstado } from './lib/estado'
 import { listarCerca } from './lib/db'
@@ -17,6 +17,11 @@ import Publicacion from './pages/Publicacion'
 import Vecino from './pages/Vecino'
 import Negocio from './pages/Negocio'
 import Asistente from './Asistente'
+import { DEMO } from './demo/modo'
+import BannerDemo from './demo/Banner'
+
+// En la demo del portafolio la app vive en /projects/demos/ayni/index.html: las rutas van en el hash (#/vecinos)
+const Router = DEMO ? HashRouter : BrowserRouter
 
 const iniciales = (nombre = '') => nombre.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('')
 const cls = ({ isActive }) => (isActive ? 'activo' : '')
@@ -122,9 +127,10 @@ function Rutas() {
 export default function App() {
   return (
     <EstadoProvider>
-      <BrowserRouter>
+      {DEMO && <BannerDemo />}
+      <Router>
         <Rutas />
-      </BrowserRouter>
+      </Router>
     </EstadoProvider>
   )
 }

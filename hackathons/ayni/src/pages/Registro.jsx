@@ -6,10 +6,12 @@
 import { useState } from 'react'
 import { Lock, CircleAlert, Eye, EyeOff, LogIn, UserPlus } from 'lucide-react'
 import { useEstado } from '../lib/estado'
-import { crear, conTiempo, crearSeguro } from '../lib/db'
+import { crear, conTiempo, crearSeguro, obtener } from '../lib/db'
 import { sha256 } from '../lib/hash'
 import { Logo } from '../lib/iconos'
 import { hashPin, cuentasConCelular } from '../lib/cuenta'
+import { DEMO } from '../demo/modo'
+import AccesoDemo from '../demo/AccesoDemo'
 
 const KEY_ULTIMO = 'ayni_ultimo_celular'
 
@@ -35,6 +37,17 @@ export default function Registro() {
   function entrarCon(u) {
     try { localStorage.setItem(KEY_ULTIMO, u.telefono) } catch { /* sin storage */ }
     setUsuario(u)
+  }
+
+  // DEMO del portafolio: entrar con una cuenta ficticia, sin contrasena (src/demo/AccesoDemo.jsx)
+  async function entrarDemo(cuenta) {
+    setCargando(true); setError('')
+    try {
+      const u = await obtener('usuarios', cuenta.id)
+      if (!u) return setError('No se encontró la cuenta demo. Toca "Reiniciar datos" arriba.')
+      entrarCon(u)
+      setAviso(t('¡Hola de nuevo, {nombre}!', { nombre: u.nombre.split(' ')[0] }))
+    } finally { setCargando(false) }
   }
 
   // ENTRAR: celular + PIN. Puede haber mas de una cuenta con el mismo celular (pruebas): entra la que coincida.
@@ -136,6 +149,7 @@ export default function Registro() {
         <p>{t('Con tu celular y tu DNI entras a tu barrio. Lo que necesitas está a unas cuadras.')}</p>
       </div>
       <div className="portada-cuerpo">
+        {DEMO && <AccesoDemo onEntrar={entrarDemo} cargando={cargando} />}
         <div className="segmentos" role="tablist" style={{ background: 'var(--superficie)', boxShadow: 'var(--flota)' }}>
           <button role="tab" aria-selected={modo === 'entrar'} className={modo === 'entrar' ? 'activo' : ''} onClick={() => { setModo('entrar'); setError('') }}><LogIn size={18} aria-hidden="true" />{t('Entrar')}</button>
           <button role="tab" aria-selected={modo === 'crear'} className={modo === 'crear' ? 'activo' : ''} onClick={() => { setModo('crear'); setError('') }}><UserPlus size={18} aria-hidden="true" />{t('Crear cuenta')}</button>
