@@ -1,0 +1,31 @@
+/* Modo demo del portafolio: banner fijo arriba, login demo y aviso de integraciones simuladas. */
+:root { --demo-alto: 38px; }
+html.modo-demo #root { padding-top: var(--demo-alto); }
+html.modo-demo .app { height: calc(100dvh - var(--demo-alto)); }
+html.modo-demo .portada, html.modo-demo .tutorial { min-height: calc(100dvh - var(--demo-alto)); }
+
+.demo-banner {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--demo-alto); z-index: 3000;
+  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 10px;
+  background: var(--tinta); color: #fff; font-size: 13px; line-height: 1.2; white-space: nowrap;
+}
+.demo-banner b { color: var(--maiz); font-weight: 700; }
+.demo-banner .demo-detalle { overflow: hidden; text-overflow: ellipsis; }
+.demo-banner button {
+  flex: none; min-height: 28px; padding: 3px 10px; border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 999px;
+  background: transparent; color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+}
+.demo-banner button:hover { background: rgba(255, 255, 255, .14); }
+
+.acceso-demo { border: 1.5px solid var(--maiz) !important; }
+.acceso-demo .btn { justify-content: flex-start; text-align: left; gap: 12px; padding: 10px 16px; height: auto; }
+.acceso-demo .btn span { display: flex; flex-direction: column; line-height: 1.25; }
+.acceso-demo .btn small { font-weight: 400; font-size: calc(13px * var(--escala)); opacity: .9; }
+
+.demo-aviso {
+  position: fixed; left: 50%; top: calc(var(--demo-alto) + 12px); transform: translateX(-50%); z-index: 3000;
+  width: max-content; max-width: min(calc(100% - 24px), 520px); padding: 12px 16px; border-radius: var(--r-m);
+  background: var(--tinta); color: #fff; border-left: 5px solid var(--maiz); box-shadow: var(--flota);
+  font-size: calc(15px * var(--escala)); line-height: 1.35;
+}
+.demo-pista { margin-top: 8px; padding: 8px 10px; border-radius: var(--r-s); background: var(--maiz-suave); color: var(--maiz-osc); font-size: calc(14px * var(--escala)); }

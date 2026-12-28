@@ -59,7 +59,7 @@ Todas las demos publicadas siguen el mismo contrato que `ollas-demo` y `ripnel-d
 1. **100 % navegador.** No hay backend, base de datos, autenticación real ni llamadas a APIs externas (Gemini, Telegram, Firebase, SMTP, Resend, Neon). La demo se sirve como archivos estáticos desde Vercel, dentro del portafolio.
 2. **URL fija:** `/projects/demos/<id>/`, donde `<id>` es el nombre de la carpeta en `demos/`.
    - Next.js: `output: "export"`, `basePath: "/projects/demos/<id>"`, `trailingSlash: true`, `images: { unoptimized: true }`. **Solo cuando `NEXT_PUBLIC_DEMO_MODE=true`**, para que `npm run dev` y `npm run build` sigan funcionando con el backend real.
-   - Vite: `base: "/projects/demos/<id>/"` y `<BrowserRouter basename=...>`.
+   - Vite: `base: "/projects/demos/<id>/"` y `HashRouter` (rutas en el hash: `index.html#/ruta`). El portafolio solo sirve el archivo `index.html` de la demo: con `BrowserRouter`, recargar en una ruta interna daría 404. Referencia: `hackathons/ayni` (`vite --mode demo`).
 3. **Capa de datos simulada, misma forma en todas las demos.** Va en la carpeta `demo/` dentro del código cliente:
    ```text
    demo/

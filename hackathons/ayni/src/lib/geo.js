@@ -1,5 +1,6 @@
 // Utilidades de geolocalizacion: celda aproximada (privacidad), geohash y distancia.
 import { geohashForLocation, geohashQueryBounds, distanceBetween } from 'geofire-common'
+import { DEMO } from '../demo/modo'
 
 export const RADIOS_KM = [0.5, 1, 2, 5]
 export const RADIO_DEFAULT_KM = 1
@@ -11,6 +12,7 @@ export const CENTRO_RESPALDO = { lat: -12.1135, lng: -77.0225 }
 // ---- Ubicacion fija de demo (Surquillo). ?demo=1 la activa, ?demo=0 la apaga; queda guardada.
 const KEY_DEMO = 'ayni_ubicacion_demo'
 export function ubicacionDemoActiva() {
+  if (DEMO) return true // demo del portafolio: siempre en Surquillo, donde estan los datos ficticios (y sin pedir GPS)
   try { return localStorage.getItem(KEY_DEMO) === '1' } catch { return false }
 }
 export function setUbicacionDemoActiva(activa) {

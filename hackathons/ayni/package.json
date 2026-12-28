@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:demo": "vite --mode demo",
     "server": "node server/index.js",
     "build": "vite build",
+    "build:demo": "vite build --mode demo",
     "preview": "vite preview --host",
     "seed": "node scripts/seed.mjs",
     "lint": "oxlint"

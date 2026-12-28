@@ -224,6 +224,7 @@ export function getPortfolioData(i18n: Record<string, string>) {
       team: i18n.HACK_AYNI_TEAM,
       bullets: i18n.HACK_AYNI_BULLETS.split(' | '),
       techs: i18n.HACK_AYNI_TECHS.split(' | '),
+      demo: '/projects/demos/ayni/index.html',
       repo: `${REPO_TREE}/hackathons/ayni`,
     },
     {
